@@ -1,0 +1,17 @@
+{
+  "skill": "nethunter-pro-install",
+  "local_skill_files": 17,
+  "independent_zip_sha256": "56171cc75d09fba88c8e11002e43da2b1d5d20d358f9a3645f15f0c1c66f90f7",
+  "offline_tests": {
+    "install_records": 26,
+    "diagnostics": 4,
+    "sop_resume": 7
+  },
+  "scenarios": [
+    "selected route dependencies",
+    "interrupted write reconciliation",
+    "continuation of existing cases",
+    "independent ZIP extraction"
+  ],
+  "phone_access_in_release_tests": false
+}

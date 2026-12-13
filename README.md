@@ -8,7 +8,7 @@
 
 组合 ZIP 中是三个互相独立的技能目录，可解压到 Codex 的 skills 目录；同名旧版先比较和备份。不新增 MCP，不包含跨型号通用镜像或私人连接配置。新机优先复用对应型号的成熟支持，无法保证任意设备一次实刷成功。
 
-本地复核：`python -B scripts/verify_release.py`；运行 26 项安装记录测试和 4 项诊断测试用 `python -B scripts/verify_release.py --tests`。全部使用本地临时合成文件，不访问手机。[发布验证范围](verification/release-20261214.json)
+新设备安装按[执行 SOP](skills/nethunter-pro-install/references/sop.md)推进，并按[软件清单](skills/nethunter-pro-install/references/software.md)补齐工具。遇到 Hijacker / NetHunter 点不开或中文显示异常，使用[桌面应用修复 SOP](skills/nethunter-pro-install/references/tool-gui.md)。离线验证用 `python -B scripts/verify_release.py --tests`，包含 26 项安装记录、4 项诊断和 7 项 SOP 续作测试。[本次验证范围](verification/install-sop-20261214.json)
 
 这里有三个可以独立安装的 Codex 技能，分别用于 Android 设备清点、原生移动 Linux 安装评估和 Phosh 日常应用开发。每个 ZIP 只包含一个完整的技能目录。
 

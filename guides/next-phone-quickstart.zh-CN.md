@@ -54,3 +54,7 @@ Skill 中的两个新增只读脚本只提供诊断，不增加统一刷机门�
 ## 可参考的实机适配
 
 [小米 8 Pro / equuleus 案例](../cases/xiaomi-equuleus-20261214/README.zh-CN.md)记录已验证版本和未完成的硬件。新手机先比对板型和内核支持，再选择路线。案例中的原厂固件与校准仅在对应手机提取。
+
+## 安装、修复与续作 SOP
+
+执行前按[软件清单](../skills/nethunter-pro-install/references/software.md)盘点工具与实际工作卷，选择[执行路线](../skills/nethunter-pro-install/references/sop.md)。已有案例先查现场和最近的回执，用 `sop_progress.py review` 找到尚待核实的动作，再完成本轮验收。Hijacker 或 NetHunter 启动、图形会话和简体中文问题走[桌面应用修复 SOP](../skills/nethunter-pro-install/references/tool-gui.md)。

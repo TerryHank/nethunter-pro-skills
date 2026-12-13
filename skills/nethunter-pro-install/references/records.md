@@ -10,6 +10,10 @@ python scripts/port_case.py review ./phone-case
 
 `init` 只创建新目录、`case.json` 和 `checks.csv`。每台设备用独立档案，用户已有记录时打开现有目录，避免覆盖。映像由项目提供，脚本不下载文件。CSV 是验收起点，按设备能力和本轮范围增减行。
 
+需要断点续作时运行 `python scripts/sop_progress.py template --goal install`，将输出按 UTF-8 保存为对应案例的 `progress.json`。可选 `assess`、`install`、`repair`、`restore`。阶段使用 `pending`、`running`、`blocked`、`verified`、`not-applicable`，只有 `pending` 可留空 `note`。在 `note` 写本阶段的证据路径、在跑的任务或阻塞原因。不适用要么由本轮范围决定，要么有设备能力证据。
+
+执行长任务或真实写入前，将 `active_job` 设为含 `stage`、`operation`、`log` 的对象。完成并核实后再设回 `null`。阶段标为 `running` 或存在 `active_job` 时，续作先查原进程和结果，之后才考虑重做。`sop_progress.py review <案例目录>` 只读记录，目的是提示续作位置。发现已有工程没有进度文件就读其当前日志和实机；发现记录已完成仍需对照用户目标和验收表。这些状态由现场证据填写，不由脚本授权或自动判断。
+
 ## 填写 case.json
 
 | 字段 | 值的含义 |
