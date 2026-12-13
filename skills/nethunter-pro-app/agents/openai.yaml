@@ -1,0 +1,4 @@
+interface:
+  display_name: "NetHunter Pro 手机应用开发"
+  short_description: "在 Phosh 上制作中文触屏应用，验证界面并打包、安装和回退"
+  default_prompt: "使用 $nethunter-pro-app 为我的手机制作一个中文原生触屏应用，附源码、桌面入口和验证过的安装包。"

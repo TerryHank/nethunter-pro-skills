@@ -1,0 +1,31 @@
+# NetHunter Pro 手机技能集
+
+这里有三个可以独立安装的 Codex 技能，分别用于 Android 设备清点、原生移动 Linux 安装评估和 Phosh 日常应用开发。每个 ZIP 只包含一个完整的技能目录。
+
+| 任务 | 使用说明和源码 | 下载 |
+|---|---|---|
+| 读取自己授权的 Android 手机硬件、系统和驱动信息 | [android-device-inventory](skills/android-device-inventory/SKILL.md) | [设备清点 ZIP](dist/android-device-inventory.zip) |
+| 判断设备的原生系统支持情况，整理备份、安装步骤和验收证据 | [nethunter-pro-install](skills/nethunter-pro-install/SKILL.md) | [系统安装 ZIP](dist/nethunter-pro-install.zip) |
+| 制作中文触屏应用，验证布局、持久化、升级与回退 | [nethunter-pro-app](skills/nethunter-pro-app/SKILL.md) | [应用开发 ZIP](dist/nethunter-pro-app.zip) |
+
+## 安装到 Codex
+
+1. 从上表下载需要的 ZIP，或直接从 `skills/` 取出相应的完整目录。
+2. 将技能目录放入 `$CODEX_HOME/skills/`。未指定 CODEX_HOME 时，Windows 默认使用 `%USERPROFILE%\.codex\skills\`，Linux 和 macOS 默认使用 `~/.codex/skills/`。若已有同名技能，先对比内容并备份需要保留的改动。
+3. 核对目录层级。以应用开发技能为例，入口应为 `skills/nethunter-pro-app/SKILL.md`。回到 Codex 新会话，使用下方任一示例。
+
+## 调用示例
+
+- `$android-device-inventory` 请只读清点我已授权的手机，整理设备资料和驱动清单，注明未能读取的项目。
+- `$nethunter-pro-install` 请先确认这台手机的硬件变体、支持情况和保留数据的恢复方案，只做可行性评估。
+- `$nethunter-pro-app` 请做一个中文计数器，支持撤销、保存和重新打开后读回，提供源码与安装包。
+
+## 适用范围
+
+设备清点需要 Python 3.11 或以上和已获机主授权的 Android 调试连接。安装评估与应用生成工具使用 Python 3.10 或以上。接口与语言包因系统版本而异。手机图形应用运行需要 Python、PyGObject、GTK4 和图形会话。
+
+安装技能可以复用已有设备档案。没有现成适配时，应先调查具体硬件和启动条件。技能包不包含刷机镜像、设备专属参数、逆向平台或厂商固件。可选的离线硬件复核流程按需使用已有工具。
+
+## 校验
+
+对照 [SHA256SUMS](SHA256SUMS) 校验 ZIP 和源码。在支持 GNU coreutils 的环境中，可在仓库根目录执行 `sha256sum -c SHA256SUMS`。Windows 可用 `Get-FileHash -Algorithm SHA256 .\dist\nethunter-pro-app.zip` 计算单个文件的摘要。

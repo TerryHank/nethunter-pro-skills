@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android 手机信息采集"
+  short_description: "通过 ADB 只读采集 Android 硬件、系统、驱动与固件证据"
+  default_prompt: "使用 $android-device-inventory 采集指定 Android 手机的硬件、系统与驱动信息。"
