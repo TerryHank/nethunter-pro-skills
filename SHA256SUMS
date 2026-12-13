@@ -26,7 +26,7 @@ a207d2b8f9f3dfc7053d1d1fdf45c2ef3684dce40e9ff7289f375197971ada12  localization/n
 de95c29cbad43381acb4a5287a8e39f4543677e7dfaeb5975d85f8c730b4b890  localization/nethunter-tools-zh-cn/supported-sources.json
 8247ce4a4ea0c2259914dc5fb6b466bfae3575fcfb366618a46347b356027f35  localization/nethunter-tools-zh-cn/translations/cezanne-hijacker.po
 4ad3f07f108746db95e3af6d7cd5fe86b44ee4303bd218f2a0167a8d45ff7910  localization/nethunter-tools-zh-cn/translations/cezanne-nethunter.po
-086751edd70e3256174246ef0df8adfb0b7b50c6562a8520862276d58f6f6971  localization/nethunter-tools-zh-cn/verification/build-check.json
+4da19b3953529c73cdc9072ad74b76a0a006e805cada8696495e7779c7ab8765  localization/nethunter-tools-zh-cn/verification/build-check.json
 00e6cc94ed2a3cfdefb083011df586d3dae995b9d87d0f01a4f6f12ea9106598  localization/nethunter-tools-zh-cn/verification/gtk-check.json
 5627a0c7be70304d88826916a0ed3e9dba89e2d4c6e41e9a26edad47364c1641  localization/nethunter-tools-zh-cn/verification/patch-check.json
 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  patches/phoc-0.59.0-rotation4/LICENSES/GPL-3.0-or-later.txt
