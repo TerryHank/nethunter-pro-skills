@@ -1,0 +1,101 @@
+--- a/usr/lib/in.fossfrog.hijacker/hijacker.py
++++ b/usr/lib/in.fossfrog.hijacker/hijacker.py
+@@ -3,0 +4,7 @@
++
++# Local zh_CN catalog; application commands and identifiers stay unchanged.
++import gettext as _gettext
++import locale as _locale
++_locale.setlocale(_locale.LC_ALL, '')
++_locale.bindtextdomain('cezanne-hijacker', '/usr/local/share/locale')
++_ = _gettext.translation('cezanne-hijacker', '/usr/local/share/locale', fallback=True).gettext
+@@ -15 +22 @@
+-    desc = "A Clone of Android's Hijacker for Linux Phones"
++    desc = _("A Clone of Android's Hijacker for Linux Phones")
+@@ -44 +51 @@
+-                    print(f"Error terminating process {proc.info['pid']}: {e}")
++                    print(_('Error terminating process {value1}: {value3}').format(value1=proc.info['pid'], value3=e))
+@@ -66 +73 @@
+-                    vendor = 'Unknown Manufacturer'
++                    vendor = _('Unknown Manufacturer')
+@@ -81 +88 @@
+-                print(f"Deleted: {filename}")
++                print(_('Deleted: {value1}').format(value1=filename))
+@@ -111 +118 @@
+-            print(f'Captured files saved: {path_to_save}')
++            print(_('Captured files saved: {value1}').format(value1=path_to_save))
+@@ -135 +142 @@
+-        app_dev.set_markup(f'Copyright © 2024 {AppDetails.dev}')
++        app_dev.set_markup(_('Copyright © 2024 {value1}').format(value1=AppDetails.dev))
+@@ -139 +146 @@
+-        self.about_win.set_title('About')
++        self.about_win.set_title(_('About'))
+@@ -156 +163 @@
+-            self.aircrack_btn.set_label("Start Cracking")
++            self.aircrack_btn.set_label(_('Start Cracking'))
+@@ -168 +175 @@
+-        if self.aircrack_btn.get_label() == 'Start Cracking':
++        if self.aircrack_btn.get_label() == _('Start Cracking'):
+@@ -170 +177 @@
+-            self.aircrack_btn.set_label('Stop Cracking')
++            self.aircrack_btn.set_label(_('Stop Cracking'))
+@@ -174 +181 @@
+-            self.aircrack_btn.set_label('Start Cracking')
++            self.aircrack_btn.set_label(_('Start Cracking'))
+@@ -241,3 +248,3 @@
+-        pwr_label = Gtk.Label(label=f"PWR: {pwr}", xalign=0)
+-        sec_label = Gtk.Label(label=f"SEC: {sec}", xalign=0)
+-        ch_label = Gtk.Label(label=f"CH: {ch}", xalign=0)
++        pwr_label = Gtk.Label(label=_('PWR: {value1}').format(value1=pwr), xalign=0)
++        sec_label = Gtk.Label(label=_('SEC: {value1}').format(value1=sec), xalign=0)
++        ch_label = Gtk.Label(label=_('CH: {value1}').format(value1=ch), xalign=0)
+@@ -258,2 +265,2 @@
+-        copy_mac = Gtk.MenuItem(label="Copy MAC")
+-        deauth = Gtk.MenuItem(label="Deauth")
++        copy_mac = Gtk.MenuItem(label=_('Copy MAC'))
++        deauth = Gtk.MenuItem(label=_('Deauth'))
+@@ -277 +284 @@
+-        print(f'Copied to clipboard: {self.bssid}')
++        print(_('Copied to clipboard: {value1}').format(value1=self.bssid))
+@@ -282 +289 @@
+-        print(f'Deauthenticating all clients connected with {self.bssid} on channel {self.ch}')
++        print(_('Deauthenticating all clients connected with {value1} on channel {value3}').format(value1=self.bssid, value3=self.ch))
+@@ -313,2 +320,2 @@
+-        copy_mac = Gtk.MenuItem(label="Copy MAC")
+-        deauth = Gtk.MenuItem(label="Deauth")
++        copy_mac = Gtk.MenuItem(label=_('Copy MAC'))
++        deauth = Gtk.MenuItem(label=_('Deauth'))
+@@ -330 +337 @@
+-        print(f'Copied to clipboard: {self.st}')
++        print(_('Copied to clipboard: {value1}').format(value1=self.st))
+@@ -338 +345 @@
+-        print(f'Deauthenticating {self.st} connected with {self.ap} on channel {ch}')
++        print(_('Deauthenticating {value1} connected with {value3} on channel {value5}').format(value1=self.st, value3=self.ap, value5=ch))
+@@ -382 +389 @@
+-            print('No config file found. Creating default config file.')
++            print(_('No config file found. Creating default config file.'))
+@@ -405 +412 @@
+-            print(f'{iface} not available. Please change the interface from configuration.')
++            print(_('{value0} not available. Please change the interface from configuration.').format(value0=iface))
+@@ -440 +447 @@
+-            print(f'APS: {aps}\nClients: {stations}')
++            print(_('APS: {value1}\nClients: {value3}').format(value1=aps, value3=stations))
+@@ -462 +469 @@
+-        self.config_win.set_title('Configuration')
++        self.config_win.set_title(_('Configuration'))
+@@ -499 +506 @@
+-                    print(f"Interface {config_data['interface']} is not available.")
++                    print(_('Interface {value1} is not available.').format(value1=config_data['interface']))
+@@ -505 +512 @@
+-            print(f'Configuration loaded from {AppDetails.config_file}.')
++            print(_('Configuration loaded from {value1}.').format(value1=AppDetails.config_file))
+@@ -507 +514 @@
+-            print('No configuration file found.')
++            print(_('No configuration file found.'))
+@@ -523 +530 @@
+-        print(f'Configuration saved to {AppDetails.config_file}.')      
++        print(_('Configuration saved to {value1}.').format(value1=AppDetails.config_file))      
+--- a/usr/lib/in.fossfrog.hijacker/hijacker.ui
++++ b/usr/lib/in.fossfrog.hijacker/hijacker.ui
+@@ -3 +3 @@
+-<interface>
++<interface domain="cezanne-hijacker">

@@ -1,0 +1,16 @@
+{
+  "hijacker": {
+    "gtk_properties": 24,
+    "combo_items": 0,
+    "state_label_roundtrip": true,
+    "source_compile": true,
+    "errors": []
+  },
+  "nethunter": {
+    "gtk_properties": 36,
+    "combo_items": 5,
+    "state_label_roundtrip": true,
+    "source_compile": true,
+    "errors": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "hijacker": {
+    "patch_applied_to_originals": true,
+    "all_result_hashes_match": true,
+    "python_compile": true
+  },
+  "nethunter": {
+    "patch_applied_to_originals": true,
+    "all_result_hashes_match": true,
+    "python_compile": true
+  }
+}

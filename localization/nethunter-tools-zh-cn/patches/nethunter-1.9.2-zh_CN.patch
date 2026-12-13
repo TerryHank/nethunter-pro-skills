@@ -1,0 +1,159 @@
+--- a/usr/lib/in.fossfrog.nethunter/nethunter.py
++++ b/usr/lib/in.fossfrog.nethunter/nethunter.py
+@@ -3,0 +4,7 @@
++
++# Local zh_CN catalog; application commands and identifiers stay unchanged.
++import gettext as _gettext
++import locale as _locale
++_locale.setlocale(_locale.LC_ALL, '')
++_locale.bindtextdomain('cezanne-nethunter', '/usr/local/share/locale')
++_ = _gettext.translation('cezanne-nethunter', '/usr/local/share/locale', fallback=True).gettext
+@@ -56,3 +63,3 @@
+-        title = 'Update Command' if label else 'Add Command'
+-        label = label if label is not None else 'Label'
+-        cmd = cmd if cmd is not None else 'Command'
++        title = _('Update Command') if label else _('Add Command')
++        label = label if label is not None else _('Label')
++        cmd = cmd if cmd is not None else _('Command')
+@@ -60 +67 @@
+-        if title == 'Update Command':
++        if title == _('Update Command'):
+@@ -109 +116 @@
+-                    print(f"Error terminating process {proc.info['pid']}: {e}")
++                    print(_('Error terminating process {value1}: {value3}').format(value1=proc.info['pid'], value3=e))
+@@ -126 +133 @@
+-    desc = "A Clone of Android's NetHunter for GNU/Linux Phones"
++    desc = _("A Clone of Android's NetHunter for GNU/Linux Phones")
+@@ -158 +165 @@
+-        app_dev.set_markup(f'Copyright © 2024 {AppDetails.dev}')
++        app_dev.set_markup(_('Copyright © 2024 {value1}').format(value1=AppDetails.dev))
+@@ -162 +169 @@
+-        self.about_win.set_title('About')
++        self.about_win.set_title(_('About'))
+@@ -181,3 +188,3 @@
+-        self.app_version.set_label(f'{AppDetails.version}\nby @ShubhamVis98')
+-        self.app_desc.set_label("\nFEATURES:\n- USB Arsenal\n- HID, Mass Storage and USB Tethering (BadUSB)\n- USB Ducky\n- MAC Changer\n- Deauther\n- Custom Commands\n- BadBT (Bluetooth Ducky)\n\ngit/twitter: ShubhamVis98\nyoutube: fossfrog\n")
+-        self.app_warn.set_label("!!!WARNING!!!\nDON'T MISUSE YOUR SUPERPOWERS")
++        self.app_version.set_label(_('{value0}\nby @ShubhamVis98').format(value0=AppDetails.version))
++        self.app_desc.set_label(_('\nFEATURES:\n- USB Arsenal\n- HID, Mass Storage and USB Tethering (BadUSB)\n- USB Ducky\n- MAC Changer\n- Deauther\n- Custom Commands\n- BadBT (Bluetooth Ducky)\n\ngit/twitter: ShubhamVis98\nyoutube: fossfrog\n'))
++        self.app_warn.set_label(_("!!!WARNING!!!\nDON'T MISUSE YOUR SUPERPOWERS"))
+@@ -218 +225 @@
+-        self.status_buffer.set_text(stsTxt)
++        self.status_buffer.set_text(_(stsTxt))
+@@ -246 +253 @@
+-            self.setStatus('[?]Select Function First\n')
++            self.setStatus(_('[?]Select Function First\n'))
+@@ -248 +255 @@
+-            self.setStatus('[?]Fill Missing Details\n')
++            self.setStatus(_('[?]Fill Missing Details\n'))
+@@ -301 +308 @@
+-        if self.btlabel.get_text() == 'BT Ducky':
++        if self.btlabel.get_text() == _('BT Ducky'):
+@@ -311,3 +318,3 @@
+-        filechooser = Gtk.FileChooserDialog(title="Open Ducky", parent=None, action=Gtk.FileChooserAction.OPEN)
+-        filechooser.add_buttons("_Open", Gtk.ResponseType.OK)
+-        filechooser.add_buttons("_Cancel", Gtk.ResponseType.CANCEL)
++        filechooser = Gtk.FileChooserDialog(title=_('Open Ducky'), parent=None, action=Gtk.FileChooserAction.OPEN)
++        filechooser.add_buttons(_('_Open'), Gtk.ResponseType.OK)
++        filechooser.add_buttons(_('_Cancel'), Gtk.ResponseType.CANCEL)
+@@ -322 +329 @@
+-                buffer.set_text('Select File First...')
++                buffer.set_text(_('Select File First...'))
+@@ -329 +336 @@
+-            self.notification('Editor is empty')
++            self.notification(_('Editor is empty'))
+@@ -332,3 +339,3 @@
+-        filechooser = Gtk.FileChooserDialog(title="Open Ducky", parent=None, action=Gtk.FileChooserAction.SAVE)
+-        filechooser.add_buttons("_Save", Gtk.ResponseType.OK)
+-        filechooser.add_buttons("_Cancel", Gtk.ResponseType.CANCEL)
++        filechooser = Gtk.FileChooserDialog(title=_('Open Ducky'), parent=None, action=Gtk.FileChooserAction.SAVE)
++        filechooser.add_buttons(_('_Save'), Gtk.ResponseType.OK)
++        filechooser.add_buttons(_('_Cancel'), Gtk.ResponseType.CANCEL)
+@@ -342 +349 @@
+-                    self.notification('File Saved')
++                    self.notification(_('File Saved'))
+@@ -344 +351 @@
+-                self.notification('File Not Saved, !!!Access Denied!!!')
++                self.notification(_('File Not Saved, !!!Access Denied!!!'))
+@@ -365,2 +372,2 @@
+-        if btiface == 'None':
+-            self.setStatus('[!]Interface not found')
++        if btiface == _('None'):
++            self.setStatus(_('[!]Interface not found'))
+@@ -373 +380 @@
+-            self.setStatus(f'[+]Server Started...\n\tBT NAME: {btname}\n\tIFACE: {btiface}')
++            self.setStatus(_('[+]Server Started...\n\tBT NAME: {value1}\n\tIFACE: {value3}').format(value1=btname, value3=btiface))
+@@ -376 +383 @@
+-            self.setStatus('[-]Server Stopped.')
++            self.setStatus(_('[-]Server Stopped.'))
+@@ -380,5 +387,5 @@
+-            self.btlabel.set_text('BT Ducky')
+-            self.setStatus('[+]BT Ducky Enabled')
+-        else:
+-            self.btlabel.set_text('Ducky')
+-            self.setStatus('[+]Back to USB Ducky')
++            self.btlabel.set_text(_('BT Ducky'))
++            self.setStatus(_('[+]BT Ducky Enabled'))
++        else:
++            self.btlabel.set_text(_('Ducky'))
++            self.setStatus(_('[+]Back to USB Ducky'))
+@@ -399 +406 @@
+-            self.setStatus('[!]BadBT missing.\n[+]Cloning BadBT...')
++            self.setStatus(_('[!]BadBT missing.\n[+]Cloning BadBT...'))
+@@ -402 +409 @@
+-                self.setStatus('[!]Failed to Clone. Reopen Nethunter with working internet connection.')
++                self.setStatus(_('[!]Failed to Clone. Reopen Nethunter with working internet connection.'))
+@@ -404 +411 @@
+-                self.setStatus('[+]Clone Completed.')
++                self.setStatus(_('[+]Clone Completed.'))
+@@ -414 +421 @@
+-            self.setStatus('[+]Interface List Loaded')
++            self.setStatus(_('[+]Interface List Loaded'))
+@@ -464 +471 @@
+-                self.notification('*MAC CHANGED: *')
++                self.notification(_('*MAC CHANGED: *'))
+@@ -466 +473 @@
+-                self.notification('!!! MAC NOT CHANGED !!!')
++                self.notification(_('!!! MAC NOT CHANGED !!!'))
+@@ -475,3 +482,3 @@
+-            self.notification('*MAC RESET DONE: *')
+-        else:
+-            self.notification('!!! MAC NOT CHANGED !!!')
++            self.notification(_('*MAC RESET DONE: *'))
++        else:
++            self.notification(_('!!! MAC NOT CHANGED !!!'))
+@@ -509,3 +516,3 @@
+-            display.set_text(out[0].replace(' ', '').replace('Frequency', 'Freq').replace('Channel', 'Ch '))
+-        else:
+-            display.set_text('[!]Select Interface First')
++            display.set_text(out[0].replace(' ', '').replace('Frequency', _('Freq')).replace('Channel', _('Ch ')))
++        else:
++            display.set_text(_('[!]Select Interface First'))
+@@ -518 +525 @@
+-        if self.btndeauth.get_label() == 'Start Deauther':
++        if self.btndeauth.get_label() == _('Start Deauther'):
+@@ -522 +529 @@
+-                self.btndeauth.set_label('Stop Deauther')
++                self.btndeauth.set_label(_('Stop Deauther'))
+@@ -524,2 +531,2 @@
+-                display.set_text('[!]Select Interface and Channel')
+-        elif self.btndeauth.get_label() == 'Stop Deauther':
++                display.set_text(_('[!]Select Interface and Channel'))
++        elif self.btndeauth.get_label() == _('Stop Deauther'):
+@@ -528 +535 @@
+-            self.btndeauth.set_label('Start Deauther')
++            self.btndeauth.set_label(_('Start Deauther'))
+@@ -583 +590 @@
+-            print('[!]Cancelled...')
++            print(_('[!]Cancelled...'))
+@@ -586 +593 @@
+-            print('[!]Invalid Input...')
++            print(_('[!]Invalid Input...'))
+@@ -595 +602 @@
+-            self.notification(f"{new_entry['label']}: [!]Already Exists")
++            self.notification(_('{value0}: [!]Already Exists').format(value0=new_entry['label']))
+--- a/usr/lib/in.fossfrog.nethunter/nethunter.ui
++++ b/usr/lib/in.fossfrog.nethunter/nethunter.ui
+@@ -3 +3 @@
+-<interface>
++<interface domain="cezanne-nethunter">

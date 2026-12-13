@@ -1,0 +1,146 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: zh_CN\n"
+
+msgid "<b>Beacon Flooding</b>"
+msgstr "<b>信标洪泛测试</b>"
+
+msgid "A Clone of Android's Hijacker for Linux Phones"
+msgstr "适用于 Linux 手机的 Hijacker 图形工具"
+
+msgid "APS: {value1}\nClients: {value3}"
+msgstr "接入点：{value1}\n客户端：{value3}"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Aircrack-ng"
+msgstr "口令检查"
+
+msgid "Airodump-ng"
+msgstr "网络列表"
+
+msgid "All"
+msgstr "全部"
+
+msgid "CH: {value1}"
+msgstr "信道：{value1}"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Captured files saved: {value1}"
+msgstr "采集文件已保存：{value1}"
+
+msgid "Channels"
+msgstr "信道"
+
+msgid "Channels seperated with (,)"
+msgstr "多个信道用英文逗号分隔"
+
+msgid "Choose Wordlist"
+msgstr "选择字典文件"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Configuration"
+msgstr "配置"
+
+msgid "Configuration loaded from {value1}."
+msgstr "已从 {value1} 加载配置。"
+
+msgid "Configuration saved to {value1}."
+msgstr "配置已保存至 {value1}。"
+
+msgid "Copied to clipboard: {value1}"
+msgstr "已复制到剪贴板：{value1}"
+
+msgid "Copy MAC"
+msgstr "复制 MAC 地址"
+
+msgid "Copyright © 2024 {value1}"
+msgstr "版权所有 © 2024 {value1}"
+
+msgid "Deauth"
+msgstr "断连测试"
+
+msgid "Deauthenticating all clients connected with {value1} on channel {value3}"
+msgstr "正在对 {value1} 的客户端执行断连测试，信道 {value3}"
+
+msgid "Deauthenticating {value1} connected with {value3} on channel {value5}"
+msgstr "正在对连接至 {value3} 的 {value1} 执行断连测试，信道 {value5}"
+
+msgid "Deleted: {value1}"
+msgstr "已删除：{value1}"
+
+msgid "Donations:"
+msgstr "支持开发者："
+
+msgid "Encrypted APs"
+msgstr "加密接入点"
+
+msgid "Error terminating process {value1}: {value3}"
+msgstr "停止进程 {value1} 时出错：{value3}"
+
+msgid "Filters"
+msgstr "筛选条件"
+
+msgid "Handshake File:"
+msgstr "握手文件："
+
+msgid "Interface {value1} is not available."
+msgstr "接口 {value1} 不可用。"
+
+msgid "Interface: "
+msgstr "网络接口："
+
+msgid "MDK3"
+msgstr "无线测试"
+
+msgid "No config file found. Creating default config file."
+msgstr "未找到配置，正在创建默认配置。"
+
+msgid "No configuration file found."
+msgstr "未找到配置文件。"
+
+msgid "PWR: {value1}"
+msgstr "信号：{value1}"
+
+msgid "SEC: {value1}"
+msgstr "加密：{value1}"
+
+msgid "SSID File (Optional):"
+msgstr "SSID 文件（可选）："
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save Captured Data"
+msgstr "保存采集数据"
+
+msgid "Select SSID File"
+msgstr "选择 SSID 文件"
+
+msgid "Show Access Points"
+msgstr "显示接入点"
+
+msgid "Show Stations"
+msgstr "显示客户端"
+
+msgid "Start Cracking"
+msgstr "开始口令检查"
+
+msgid "Stop Cracking"
+msgstr "停止口令检查"
+
+msgid "Unknown Manufacturer"
+msgstr "未知厂商"
+
+msgid "Visit Hijacker Website"
+msgstr "访问 Hijacker 网站"
+
+msgid "Wordlist:"
+msgstr "字典文件："
+
+msgid "{value0} not available. Please change the interface from configuration."
+msgstr "接口 {value0} 不可用，请在配置中选择其他接口。"

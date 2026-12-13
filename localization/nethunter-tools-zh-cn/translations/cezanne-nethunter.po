@@ -1,0 +1,251 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: zh_CN\n"
+
+msgid "\nFEATURES:\n- USB Arsenal\n- HID, Mass Storage and USB Tethering (BadUSB)\n- USB Ducky\n- MAC Changer\n- Deauther\n- Custom Commands\n- BadBT (Bluetooth Ducky)\n\ngit/twitter: ShubhamVis98\nyoutube: fossfrog\n"
+msgstr "\n功能：\n- USB 工具\n- 键鼠输入、大容量存储与 USB 网络共享\n- USB 脚本输入\n- MAC 地址管理\n- 无线断连测试\n- 自定义命令\n- 蓝牙脚本输入（BadBT）\n\n开发者：ShubhamVis98\n视频频道：fossfrog\n"
+
+msgid "!!! MAC NOT CHANGED !!!"
+msgstr "MAC 地址未更改"
+
+msgid "!!!WARNING!!!\nDON'T MISUSE YOUR SUPERPOWERS"
+msgstr "警告\n请勿滥用这些功能。"
+
+msgid "*MAC CHANGED: *"
+msgstr "MAC 地址已更改："
+
+msgid "*MAC RESET DONE: *"
+msgstr "MAC 地址已重置："
+
+msgid "<Select USB Function>"
+msgstr "<选择 USB 功能>"
+
+msgid "A Clone of Android's NetHunter for GNU/Linux Phones"
+msgstr "适用于 GNU/Linux 手机的 NetHunter 图形工具箱"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Add Command"
+msgstr "添加命令"
+
+msgid "BT Ducky"
+msgstr "蓝牙脚本"
+
+msgid "BadBT"
+msgstr "蓝牙工具"
+
+msgid "Bluetooth Interface"
+msgstr "蓝牙接口"
+
+msgid "Bluetooth Name"
+msgstr "蓝牙名称"
+
+msgid "CHANGE MAC"
+msgstr "更改 MAC"
+
+msgid "CLEAR"
+msgstr "清空"
+
+msgid "Ch "
+msgstr "信道 "
+
+msgid "Channel"
+msgstr "信道"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Command"
+msgstr "命令"
+
+msgid "Copyright © 2024 {value1}"
+msgstr "版权所有 © 2024 {value1}"
+
+msgid "Current MAC:"
+msgstr "当前 MAC："
+
+msgid "Custom Commands"
+msgstr "自定义命令"
+
+msgid "DISABLE ALL"
+msgstr "全部停用"
+
+msgid "Deauther"
+msgstr "断连测试"
+
+msgid "Donations:"
+msgstr "支持开发者："
+
+msgid "Ducky"
+msgstr "USB 脚本"
+
+msgid "Editor is empty"
+msgstr "编辑器内容为空"
+
+msgid "Enable BTDucky"
+msgstr "启用蓝牙脚本"
+
+msgid "Error terminating process {value1}: {value3}"
+msgstr "停止进程 {value1} 时出错：{value3}"
+
+msgid "File Not Saved, !!!Access Denied!!!"
+msgstr "文件未保存：访问被拒绝"
+
+msgid "File Saved"
+msgstr "文件已保存"
+
+msgid "Freq"
+msgstr "频率"
+
+msgid "GENERATE RANDOM"
+msgstr "随机生成"
+
+msgid "HID"
+msgstr "键盘与鼠标（HID）"
+
+msgid "Home"
+msgstr "首页"
+
+msgid "INJECT"
+msgstr "发送输入"
+
+msgid "Label"
+msgstr "名称"
+
+msgid "MAC Changer"
+msgstr "MAC 地址"
+
+msgid "Manufacturer"
+msgstr "制造商"
+
+msgid "Mass Storage"
+msgstr "大容量存储"
+
+msgid "New Mac:"
+msgstr "新 MAC："
+
+msgid "None"
+msgstr "无"
+
+msgid "OPEN"
+msgstr "打开"
+
+msgid "Open Ducky"
+msgstr "选择脚本文件"
+
+msgid "Product"
+msgstr "产品名称"
+
+msgid "RESET"
+msgstr "重置"
+
+msgid "SAVE"
+msgstr "保存"
+
+msgid "SET USB FUNCTION"
+msgstr "设置 USB 功能"
+
+msgid "Scan Networks"
+msgstr "查看网络"
+
+msgid "Select File First..."
+msgstr "请先选择文件…"
+
+msgid "Select Interface:"
+msgstr "选择网络接口："
+
+msgid "Serial No."
+msgstr "序列号"
+
+msgid "Start BadBT Server"
+msgstr "启动 BadBT 服务"
+
+msgid "Start Deauther"
+msgstr "开始断连测试"
+
+msgid "Stop Deauther"
+msgstr "停止断连测试"
+
+msgid "USB Arsenal"
+msgstr "USB 工具"
+
+msgid "USB Tethering (BadUSB)"
+msgstr "USB 网络共享（BadUSB）"
+
+msgid "Update Command"
+msgstr "编辑命令"
+
+msgid "Website"
+msgstr "官方网站"
+
+msgid "[!]BadBT missing.\n[+]Cloning BadBT..."
+msgstr "[!]缺少 BadBT 组件。\n[+]正在下载 BadBT…"
+
+msgid "[!]Cancelled..."
+msgstr "[!]已取消…"
+
+msgid "[!]Core not Enabled\n"
+msgstr "[!]USB 组件尚未启用\n"
+
+msgid "[!]Failed to Clone. Reopen Nethunter with working internet connection."
+msgstr "[!]下载失败，请联网后重新打开 NetHunter。"
+
+msgid "[!]Interface not found"
+msgstr "[!]未找到接口"
+
+msgid "[!]Invalid Input..."
+msgstr "[!]输入无效…"
+
+msgid "[!]Select Interface First"
+msgstr "[!]请先选择网络接口"
+
+msgid "[!]Select Interface and Channel"
+msgstr "[!]请选择网络接口和信道"
+
+msgid "[+]BT Ducky Enabled"
+msgstr "[+]已启用蓝牙脚本"
+
+msgid "[+]Back to USB Ducky"
+msgstr "[+]已切回 USB 脚本"
+
+msgid "[+]Clone Completed."
+msgstr "[+]下载完成。"
+
+msgid "[+]Interface List Loaded"
+msgstr "[+]接口列表已加载"
+
+msgid "[+]Server Started...\n\tBT NAME: {value1}\n\tIFACE: {value3}"
+msgstr "[+]服务已启动…\n\t蓝牙名称：{value1}\n\t接口：{value3}"
+
+msgid "[-]Server Stopped."
+msgstr "[-]服务已停止。"
+
+msgid "[?]Fill Missing Details\n"
+msgstr "[?]请填写缺失的信息\n"
+
+msgid "[?]Select Function First\n"
+msgstr "[?]请先选择功能\n"
+
+msgid "_Cancel"
+msgstr "取消(_C)"
+
+msgid "_Open"
+msgstr "打开(_O)"
+
+msgid "_Save"
+msgstr "保存(_S)"
+
+msgid "idProduct"
+msgstr "产品 ID"
+
+msgid "idVendor"
+msgstr "厂商 ID"
+
+msgid "{value0}\nby @ShubhamVis98"
+msgstr "{value0}\n开发者：@ShubhamVis98"
+
+msgid "{value0}: [!]Already Exists"
+msgstr "{value0}：[!]已存在"

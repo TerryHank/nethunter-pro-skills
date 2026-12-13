@@ -29,3 +29,9 @@
 ## 校验
 
 对照 [SHA256SUMS](SHA256SUMS) 校验 ZIP 和源码。在支持 GNU coreutils 的环境中，可在仓库根目录执行 `sha256sum -c SHA256SUMS`。Windows 可用 `Get-FileHash -Algorithm SHA256 .\dist\nethunter-pro-app.zip` 计算单个文件的摘要。
+
+## 应用简体中文资源
+
+[Hijacker / NetHunter 汉化目录](localization/nethunter-tools-zh-cn/README.md)：131 条译文、显示文字补丁、中文实机截图和验证记录。
+
+[下载 v1.0.0 汉化包](localization/nethunter-tools-zh-cn/dist/nethunter-tools-zh-cn-v1.0.0.zip) · [SHA-256](localization/nethunter-tools-zh-cn/dist/SHA256SUMS.txt)。此目录是已有应用的本地化增量，与上面的 Codex 技能包分开使用。

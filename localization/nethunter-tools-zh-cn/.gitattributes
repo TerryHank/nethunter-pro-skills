@@ -1,0 +1,8 @@
+* text=auto
+*.patch text eol=lf
+*.po text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.mo binary
+*.png binary
+*.zip binary

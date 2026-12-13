@@ -1,0 +1,42 @@
+{
+  "hijacker": {
+    "translated_messages": 48,
+    "kept_names_or_placeholders": [
+      "@app_desc@",
+      "@app_name@ @version@",
+      "@developer@",
+      "Liberapay",
+      "Patreon",
+      "buymeacoffee"
+    ],
+    "backend_calls_unchanged": true,
+    "files": {
+      "hijacker.py": "2c5cde6ea8dda01dc7be02c815746fbe78803d7487fab68663e68dbba893609d",
+      "hijacker.ui": "f9d734c5c1b8859f95c95a4469a301bed6169c31e4d699c167bffd98a573aa72",
+      "cezanne-hijacker.mo": "bd74489dbb9e59c297f4d0de805c59e5f0820f74d782f7382c8e3772c163b727",
+      "cezanne-hijacker.po": "8247ce4a4ea0c2259914dc5fb6b466bfae3575fcfb366618a46347b356027f35"
+    }
+  },
+  "nethunter": {
+    "translated_messages": 83,
+    "kept_names_or_placeholders": [
+      "$app_name",
+      "$app_warn",
+      "$desc",
+      "$version",
+      "@app_desc@",
+      "@app_name@ @version@",
+      "@developer@",
+      "Liberapay",
+      "Patreon",
+      "buymeacoffee"
+    ],
+    "backend_calls_unchanged": true,
+    "files": {
+      "nethunter.py": "418808a187ab9dae0e33e97da3a39c0323c2a57e381fc8e8e1311dafcc8cac07",
+      "nethunter.ui": "5421c1d6e027cc976842087fe2adcf0d628df80899c7695e48cfd1e708bb5c7e",
+      "cezanne-nethunter.mo": "9e656f2f313090dc9ed20590a80284e3a31adc147f1172ac357922dbaeea36a1",
+      "cezanne-nethunter.po": "4ad3f07f108746db95e3af6d7cd5fe86b44ee4303bd218f2a0167a8d45ff7910"
+    }
+  }
+}

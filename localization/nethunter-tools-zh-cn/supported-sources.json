@@ -1,0 +1,24 @@
+{
+  "hijacker": {
+    "version": "1.2",
+    "original_files": {
+      "usr/lib/in.fossfrog.hijacker/hijacker.py": "2612214fff672c68d15762918fc1e9c6697ee2a4a79a3eeb15a5dc971c5968d5",
+      "usr/lib/in.fossfrog.hijacker/hijacker.ui": "494f7663961f4b57950b2ef470c05e999a15bf88e42e80a4aaf3efc3cc75099c"
+    },
+    "localized_files": {
+      "usr/lib/in.fossfrog.hijacker/hijacker.py": "2c5cde6ea8dda01dc7be02c815746fbe78803d7487fab68663e68dbba893609d",
+      "usr/lib/in.fossfrog.hijacker/hijacker.ui": "f9d734c5c1b8859f95c95a4469a301bed6169c31e4d699c167bffd98a573aa72"
+    }
+  },
+  "nethunter": {
+    "version": "1.9.2",
+    "original_files": {
+      "usr/lib/in.fossfrog.nethunter/nethunter.py": "6506e35cf35cca9d7a2e376c688b5688880e3cb1bcb18b1a3e5a77fd6c9022e5",
+      "usr/lib/in.fossfrog.nethunter/nethunter.ui": "ab27159bc63d995f6fbd6e8b287888f31a220cca1e93bea940a27d34ff406ae1"
+    },
+    "localized_files": {
+      "usr/lib/in.fossfrog.nethunter/nethunter.py": "418808a187ab9dae0e33e97da3a39c0323c2a57e381fc8e8e1311dafcc8cac07",
+      "usr/lib/in.fossfrog.nethunter/nethunter.ui": "5421c1d6e027cc976842087fe2adcf0d628df80899c7695e48cfd1e708bb5c7e"
+    }
+  }
+}
