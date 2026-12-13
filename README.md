@@ -35,3 +35,7 @@
 [Hijacker / NetHunter 汉化目录](localization/nethunter-tools-zh-cn/README.md)：131 条译文、显示文字补丁、中文实机截图和验证记录。
 
 [下载 v1.0.0 汉化包](localization/nethunter-tools-zh-cn/dist/nethunter-tools-zh-cn-v1.0.0.zip) · [SHA-256](localization/nethunter-tools-zh-cn/dist/SHA256SUMS.txt)。此目录是已有应用的本地化增量，与上面的 Codex 技能包分开使用。
+
+## 工具使用教程（中文）
+
+[阅读 NetHunter Pro 工具使用教程](guides/nethunter-pro-tools-guide.zh-CN.md)。16 章、900 多行，重点为 Hijacker、NetHunter 工具箱，以及 Nmap、tcpdump、Wireshark/TShark、curl、OpenSSL、文件检查和日志分析。练习使用本机服务与离线样本，并给出结果解释和排错步骤。
