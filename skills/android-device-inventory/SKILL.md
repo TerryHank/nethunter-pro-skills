@@ -23,3 +23,7 @@ python (Join-Path $skillPath 'scripts\collect_phone.py') --adb '<adb.exe 路径>
 - 需要核对设备树、原厂二进制和公开源码时，阅读 [驱动证据复核](references/driver-evidence.md)。ReA 用于离线分析和对照，无需成为基础采集的依赖。
 
 设备报告要区分标称 RAM、`MemTotal`、采样时 `MemAvailable` 和交换空间。设备标称存储、`/data` 总容量与可用容量分别列出并注明单位。相机 API 的枚举数不代表镜头数。Android 中出现驱动绑定或系统功能声明，只能证明观察到当前状态。其他操作系统的兼容性须有对应环境的实机证据。
+
+## 转入原生系统时
+
+本技能采集的是 Android 当前环境。完成原生系统启动后，不默认 ADB 或 Android 的 HAL 仍存在；按实际桌面和已有授权通道继续采样。把原机清单作为对照，逐项记录 Linux 驱动绑定、服务响应和真实功能。不要把 Android 声明的功能直接填成新系统通过，也不要把原机校准、安全存储或用户配置放入通用发布包。

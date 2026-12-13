@@ -1,5 +1,15 @@
 # NetHunter Pro 手机技能集
 
+## 下一台手机从这里开始（2026-12-14 更新）
+
+[新设备快速开始](guides/next-phone-quickstart.zh-CN.md) · [三个独立 Skill 一次下载](dist/nethunter-pro-starter.zip) · [本轮维护记录](guides/maintenance-20261214.zh-CN.md)
+
+安装 Skill 新增只读主机检查、原生桌面采样、断线续作和桌面维护经验；应用 Skill 补充旋转布局与实屏验证。另附[Phoc 旋转源码及构建入口](patches/phoc-0.59.0-rotation4/README.zh-CN.md)、[源码包](dist/phoc-0.59.0-rotation4-source.zip)、[窗口布局增量](patches/tool-window-layout/README.zh-CN.md)和[启动会话修复](patches/tool-session/README.zh-CN.md)。保留已有汉化及详细工具教程。
+
+组合 ZIP 中是三个互相独立的技能目录，可解压到 Codex 的 skills 目录；同名旧版先比较和备份。不新增 MCP，不包含跨型号通用镜像或私人连接配置。新机优先复用对应型号的成熟支持，无法保证任意设备一次实刷成功。
+
+本地复核：`python -B scripts/verify_release.py`；运行 26 项安装记录测试和 4 项诊断测试用 `python -B scripts/verify_release.py --tests`。全部使用本地临时合成文件，不访问手机。[发布验证范围](verification/release-20261214.json)
+
 这里有三个可以独立安装的 Codex 技能，分别用于 Android 设备清点、原生移动 Linux 安装评估和 Phosh 日常应用开发。每个 ZIP 只包含一个完整的技能目录。
 
 | 任务 | 使用说明和源码 | 下载 |

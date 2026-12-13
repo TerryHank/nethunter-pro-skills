@@ -1,0 +1,23 @@
+{
+  "source_version": "Phoc 0.59.0 / embedded wlroots 0.20.2",
+  "source_url": "https://kali.download/kali/pool/main/p/phoc/phoc_0.59.0.orig.tar.xz",
+  "distribution_source_url": "https://kali.download/kali/pool/main/p/phoc/phoc_0.59.0-1.debian.tar.xz",
+  "distribution_archive_sha256": "b76e9eea44966f925df54c2485b1edd6ee33e53d77fbaa99cb3182789405a246",
+  "patch_order": [
+    "distribution.patch",
+    "rotation4.patch"
+  ],
+  "package_inputs": {
+    "upstream/phoc_0.59.0.orig.tar.xz": "cbaa103be9252b9a9fe0c8fa0afd0334aaca0e9e417ae304065ac1d95db02e07",
+    "distribution.patch": "aacf8049ba7f000bdc28aefa20b1875a82252a893a13964c50175ebcd59ece73",
+    "rotation4.patch": "bf4e5df2c24562c05f64d470a992927a7db6276dc17aa2650cf217cb6ebcf558"
+  },
+  "patched_files": {
+    "src/output.c": "767f5cd553cdda560d7c0dbaf628c5610fae791559454b56d94689d77233c4c9",
+    "src/output.h": "e9ccd9b8b5b58d63abf328a53dfef1a46a9c43ac8981de4014762d726ec81240",
+    "src/render.c": "1bfcda7313d5d6e6e7c4dff8a2c4a72e1d444414cf59a8efcdc9779d7f069f99",
+    "subprojects/wlroots-0.20.x/include/wlr/render/pass.h": "273650fac03194919cd104df3197ff65c0c0cb41758d133d8caed63b4973d8f2",
+    "subprojects/wlroots-0.20.x/render/gles2/pass.c": "4708c746a4f6d70c42ea4013c65ccee83d22dedbe735f5e0ba71a17eb38cf751",
+    "meson.build": "eb09589e077b8271b7ccb022886e98cb51efaccea1946d56ffbaad3bbfb7772f"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "usr/lib/in.fossfrog.hijacker/hijacker.ui": {
+    "before": "f9d734c5c1b8859f95c95a4469a301bed6169c31e4d699c167bffd98a573aa72",
+    "after": "3482603f0f998cb3a7288b09a0efe10460c3f929e2ef95a3e72731554aa3eefc"
+  },
+  "usr/lib/in.fossfrog.hijacker/hijacker.py": {
+    "before": "2c5cde6ea8dda01dc7be02c815746fbe78803d7487fab68663e68dbba893609d",
+    "after": "8ddb286d694ad620a8e9b3a3f758ab37f9d3636da39e25f53bcdeeba3aa4a7ba"
+  },
+  "usr/lib/in.fossfrog.nethunter/nethunter.ui": {
+    "before": "5421c1d6e027cc976842087fe2adcf0d628df80899c7695e48cfd1e708bb5c7e",
+    "after": "204bb1ea552ee692e305629a0464b25d9720335e6f5ede4538604324a71b9d25"
+  }
+}

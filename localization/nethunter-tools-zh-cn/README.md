@@ -38,3 +38,7 @@ Python 和 GtkBuilder 使用同一翻译域，按钮文字与依赖它的状态�
 ## 许可
 
 GNU GPL v3。上游来源、署名及汉化维护信息见 [NOTICE.md](NOTICE.md)。
+
+## 2026-12-14 维护补充
+
+汉化 v1.0.0 的原包保留不变。基于此中文版本追加的[横屏窗口布局增量](../../patches/tool-window-layout/README.zh-CN.md)和[启动会话修复记录](../../patches/tool-session/README.zh-CN.md)单独维护。先核对各自支持的原件摘要，再按实际需要应用；它们不改变工具后端操作。

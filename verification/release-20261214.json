@@ -1,0 +1,22 @@
+{
+  "release": "2026-12-14",
+  "skills": [
+    "android-device-inventory",
+    "nethunter-pro-install",
+    "nethunter-pro-app"
+  ],
+  "mcp_added": false,
+  "offline_install_tests": 26,
+  "diagnostic_tests": 4,
+  "all_passed": true,
+  "rotation_prepared_files_match_tested_input": 6,
+  "layout_forward_and_rollback_files": 3,
+  "desktop_probe_read_only_physical_test": true,
+  "rotation_native_tests": {
+    "passed": 24,
+    "scope": "Previously tested exact source input on one phone"
+  },
+  "new_model_flash_test": false,
+  "device_changes_during_publication": false,
+  "scope": "Local release and source reproduction checks; not proof of universal installation support."
+}

@@ -1,0 +1,2325 @@
+--- a/usr/lib/in.fossfrog.hijacker/hijacker.ui
++++ b/usr/lib/in.fossfrog.hijacker/hijacker.ui
+@@ -1,2 +1 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<!-- Generated with glade 3.40.0 -->
++<?xml version='1.0' encoding='utf-8'?>
+@@ -4 +3 @@
+-  <requires lib="gtk+" version="3.24"/>
++  <requires lib="gtk+" version="3.24" />
+@@ -46,0 +46,2 @@
++                <property name="wrap">True</property>
++                <property name="wrap-mode">word-char</property>
+@@ -103 +103,0 @@
+-          <!-- n-columns=4 n-rows=1 -->
+@@ -413,15 +413,18 @@
+-          <object class="GtkBox" id="tab_airodump">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <child>
+-              <object class="GtkScrolledWindow">
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="shadow-type">in</property>
+-                <child>
+-                  <object class="GtkViewport">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <child>
+-                      <object class="GtkBox" id="airodump_list">
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="tab_airodump">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="orientation">vertical</property>
++                <child>
++                  <object class="GtkScrolledWindow">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="shadow-type">in</property>
++                    <child>
++                      <object class="GtkViewport">
+@@ -430 +432,0 @@
+-                        <property name="orientation">vertical</property>
+@@ -432 +434,8 @@
+-                          <placeholder/>
++                          <object class="GtkBox" id="airodump_list">
++                            <property name="visible">True</property>
++                            <property name="can-focus">False</property>
++                            <property name="orientation">vertical</property>
++                            <child>
++                              <placeholder />
++                            </child>
++                          </object>
+@@ -437,20 +446,20 @@
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">True</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkButton" id="btn_save_cap">
+-                <property name="label" translatable="yes">Save Captured Data</property>
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="receives-default">True</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">1</property>
+-              </packing>
++                  <packing>
++                    <property name="expand">True</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkButton" id="btn_save_cap">
++                    <property name="label" translatable="yes">Save Captured Data</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">True</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++              </object>
+@@ -474,12 +483,14 @@
+-          <object class="GtkBox" id="tab_aircrack">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <property name="spacing">5</property>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="homogeneous">True</property>
+-                <child>
+-                  <object class="GtkLabel">
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="tab_aircrack">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="orientation">vertical</property>
++                <property name="spacing">5</property>
++                <child>
++                  <object class="GtkBox">
+@@ -488 +499,25 @@
+-                    <property name="label" translatable="yes">Handshake File:</property>
++                    <property name="homogeneous">True</property>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes">Handshake File:</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkFileChooserButton" id="handshake_filechooser">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="title" translatable="yes">Choose Wordlist</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
+@@ -497 +532 @@
+-                  <object class="GtkFileChooserButton" id="handshake_filechooser">
++                  <object class="GtkBox">
+@@ -500 +535,25 @@
+-                    <property name="title" translatable="yes">Choose Wordlist</property>
++                    <property name="homogeneous">True</property>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes">Wordlist:</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkFileChooserButton" id="wordlist_filechooser">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="title" translatable="yes" />
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
+@@ -505,20 +564,9 @@
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="homogeneous">True</property>
+-                <child>
+-                  <object class="GtkLabel">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="label" translatable="yes">Wordlist:</property>
++                    <property name="position">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkButton" id="aircrack_btn">
++                    <property name="label" translatable="yes">Start Cracking</property>
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="receives-default">True</property>
+@@ -529,35 +577,5 @@
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkFileChooserButton" id="wordlist_filechooser">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="title" translatable="yes"/>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">2</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkButton" id="aircrack_btn">
+-                <property name="label" translatable="yes">Start Cracking</property>
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="receives-default">True</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="pack-type">end</property>
+-                <property name="position">4</property>
+-              </packing>
++                    <property name="pack-type">end</property>
++                    <property name="position">4</property>
++                  </packing>
++                </child>
++              </object>
+@@ -583,9 +601,11 @@
+-          <object class="GtkBox" id="tab_mdk">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <property name="spacing">5</property>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="tab_mdk">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="orientation">vertical</property>
+@@ -594 +614 @@
+-                  <object class="GtkLabel">
++                  <object class="GtkBox">
+@@ -597,6 +617,30 @@
+-                    <property name="label" translatable="yes">&lt;b&gt;Beacon Flooding&lt;/b&gt;</property>
+-                    <property name="use-markup">True</property>
+-                    <property name="xalign">0</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">True</property>
++                    <property name="spacing">5</property>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes">&lt;b&gt;Beacon Flooding&lt;/b&gt;</property>
++                        <property name="use-markup">True</property>
++                        <property name="xalign">0</property>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkSwitch" id="beacon_flood_toggle">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="pack-type">end</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
+@@ -608,3 +652,18 @@
+-                  <object class="GtkSwitch" id="beacon_flood_toggle">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="spacing">5</property>
++                    <child>
++                      <object class="GtkCheckButton" id="check_enc_ap">
++                        <property name="label" translatable="yes">Encrypted APs</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">False</property>
++                        <property name="draw-indicator">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
+@@ -615 +673,0 @@
+-                    <property name="pack-type">end</property>
+@@ -619,19 +677,29 @@
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="spacing">5</property>
+-                <child>
+-                  <object class="GtkCheckButton" id="check_enc_ap">
+-                    <property name="label" translatable="yes">Encrypted APs</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">False</property>
+-                    <property name="draw-indicator">True</property>
++                <child>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="spacing">5</property>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes">SSID File (Optional):</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkFileChooserButton" id="mdk3_ssid_file">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="title" translatable="yes">Select SSID File</property>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
+@@ -642,45 +710,4 @@
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">1</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="spacing">5</property>
+-                <child>
+-                  <object class="GtkLabel">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="label" translatable="yes">SSID File (Optional):</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkFileChooserButton" id="mdk3_ssid_file">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="title" translatable="yes">Select SSID File</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">True</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">2</property>
+-              </packing>
++                    <property name="position">2</property>
++                  </packing>
++                </child>
++              </object>
+@@ -782 +809 @@
+-</interface>
++</interface>
+\ No newline at end of file
+--- a/usr/lib/in.fossfrog.hijacker/hijacker.py
++++ b/usr/lib/in.fossfrog.hijacker/hijacker.py
+@@ -554 +554 @@
+-        main_window.set_size_request(300, 400)
++        main_window.set_size_request(300, 180)
+--- a/usr/lib/in.fossfrog.nethunter/nethunter.ui
++++ b/usr/lib/in.fossfrog.nethunter/nethunter.ui
+@@ -1,2 +1 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<!-- Generated with glade 3.40.0 -->
++<?xml version='1.0' encoding='utf-8'?>
+@@ -4 +3 @@
+-  <requires lib="gtk+" version="3.24"/>
++  <requires lib="gtk+" version="3.24" />
+@@ -103 +101,0 @@
+-          <!-- n-columns=4 n-rows=1 -->
+@@ -181,6 +179,8 @@
+-          <object class="GtkBox" id="home_tab">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <child>
+-              <object class="GtkLabel" id="app_name">
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="home_tab">
+@@ -189,51 +189,62 @@
+-                <property name="label" translatable="yes">$app_name</property>
+-                <property name="justify">center</property>
+-                <attributes>
+-                  <attribute name="size" value="20480"/>
+-                </attributes>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkLabel" id="app_version">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="label" translatable="yes">$version</property>
+-                <property name="justify">center</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">1</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkLabel" id="app_desc">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="label" translatable="yes">$desc</property>
+-                <property name="xalign">0.05000000074505806</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">2</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkLabel" id="app_warn">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="label" translatable="yes">$app_warn</property>
+-                <property name="justify">center</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="pack-type">end</property>
+-                <property name="position">3</property>
+-              </packing>
++                <property name="orientation">vertical</property>
++                <child>
++                  <object class="GtkLabel" id="app_name">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label" translatable="yes">$app_name</property>
++                    <property name="justify">center</property>
++                    <attributes>
++                      <attribute name="size" value="20480" />
++                    </attributes>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel" id="app_version">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label" translatable="yes">$version</property>
++                    <property name="justify">center</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel" id="app_desc">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label" translatable="yes">$desc</property>
++                    <property name="xalign">0.05000000074505806</property>
++                    <property name="wrap">True</property>
++                    <property name="wrap-mode">word-char</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel" id="app_warn">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="label" translatable="yes">$app_warn</property>
++                    <property name="justify">center</property>
++                    <property name="wrap">True</property>
++                    <property name="wrap-mode">word-char</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="pack-type">end</property>
++                    <property name="position">3</property>
++                  </packing>
++                </child>
++              </object>
+@@ -257,25 +268,8 @@
+-          <object class="GtkBox" id="arsenal_tab">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <property name="spacing">5</property>
+-            <child>
+-              <object class="GtkComboBoxText" id="function">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="active">0</property>
+-                <items>
+-                  <item id="null" translatable="yes">&lt;Select USB Function&gt;</item>
+-                  <item id="hid" translatable="yes">HID</item>
+-                  <item id="mass" translatable="yes">Mass Storage</item>
+-                  <item id="teth" translatable="yes">USB Tethering (BadUSB)</item>
+-                </items>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="arsenal_tab">
+@@ -287,6 +281,25 @@
+-                  <object class="GtkBox" id="idVendor">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="homogeneous">True</property>
+-                    <child>
+-                      <object class="GtkLabel">
++                  <object class="GtkComboBoxText" id="function">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="active">0</property>
++                    <items>
++                      <item id="null" translatable="yes">&lt;Select USB Function&gt;</item>
++                      <item id="hid" translatable="yes">HID</item>
++                      <item id="mass" translatable="yes">Mass Storage</item>
++                      <item id="teth" translatable="yes">USB Tethering (BadUSB)</item>
++                    </items>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="orientation">vertical</property>
++                    <property name="spacing">5</property>
++                    <child>
++                      <object class="GtkBox" id="idVendor">
+@@ -295 +308,224 @@
+-                        <property name="label" translatable="yes">idVendor</property>
++                        <property name="homogeneous">True</property>
++                        <child>
++                          <object class="GtkLabel">
++                            <property name="visible">True</property>
++                            <property name="can-focus">False</property>
++                            <property name="label" translatable="yes">idVendor</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">0</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkEntry" id="idVen">
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">1</property>
++                          </packing>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkBox" id="idProduct">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="homogeneous">True</property>
++                        <child>
++                          <object class="GtkLabel">
++                            <property name="visible">True</property>
++                            <property name="can-focus">False</property>
++                            <property name="label" translatable="yes">idProduct</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">0</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkEntry" id="idProd">
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">1</property>
++                          </packing>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">2</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkBox" id="manufacturer">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="homogeneous">True</property>
++                        <child>
++                          <object class="GtkLabel">
++                            <property name="visible">True</property>
++                            <property name="can-focus">False</property>
++                            <property name="label" translatable="yes">Manufacturer</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">0</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkEntry" id="manufact">
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">1</property>
++                          </packing>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">3</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkBox" id="product">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="homogeneous">True</property>
++                        <child>
++                          <object class="GtkLabel">
++                            <property name="visible">True</property>
++                            <property name="can-focus">False</property>
++                            <property name="label" translatable="yes">Product</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">0</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkEntry" id="prod">
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">1</property>
++                          </packing>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">4</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkBox" id="snumber">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="homogeneous">True</property>
++                        <child>
++                          <object class="GtkLabel">
++                            <property name="visible">True</property>
++                            <property name="can-focus">False</property>
++                            <property name="label" translatable="yes">Serial No.</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">0</property>
++                          </packing>
++                        </child>
++                        <child>
++                          <object class="GtkEntry" id="serialno">
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                          </object>
++                          <packing>
++                            <property name="expand">True</property>
++                            <property name="fill">True</property>
++                            <property name="position">1</property>
++                          </packing>
++                        </child>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">5</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkFileChooserButton" id="filechooser">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="title" translatable="yes" />
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">6</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkButton" id="enable">
++                        <property name="label" translatable="yes">SET USB FUNCTION</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">7</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkButton" id="disable">
++                        <property name="label" translatable="yes">DISABLE ALL</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">8</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkScrolledWindow">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="shadow-type">in</property>
++                        <child>
++                          <object class="GtkTextView" id="status">
++                            <property name="visible">True</property>
++                            <property name="can-focus">True</property>
++                            <property name="editable">False</property>
++                            <property name="wrap-mode">word</property>
++                            <property name="cursor-visible">False</property>
++                            <property name="monospace">True</property>
++                          </object>
++                        </child>
+@@ -300,17 +536,6 @@
+-                        <property name="position">0</property>
+-                      </packing>
+-                    </child>
+-                    <child>
+-                      <object class="GtkEntry" id="idVen">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">True</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">1</property>
+-                      </packing>
+-                    </child>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
++                        <property name="position">9</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">True</property>
+@@ -321,178 +546,32 @@
+-                <child>
+-                  <object class="GtkBox" id="idProduct">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="homogeneous">True</property>
+-                    <child>
+-                      <object class="GtkLabel">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">False</property>
+-                        <property name="label" translatable="yes">idProduct</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">0</property>
+-                      </packing>
+-                    </child>
+-                    <child>
+-                      <object class="GtkEntry" id="idProd">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">True</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">1</property>
+-                      </packing>
+-                    </child>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">2</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkBox" id="manufacturer">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="homogeneous">True</property>
+-                    <child>
+-                      <object class="GtkLabel">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">False</property>
+-                        <property name="label" translatable="yes">Manufacturer</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">0</property>
+-                      </packing>
+-                    </child>
+-                    <child>
+-                      <object class="GtkEntry" id="manufact">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">True</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">1</property>
+-                      </packing>
+-                    </child>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">3</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkBox" id="product">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="homogeneous">True</property>
+-                    <child>
+-                      <object class="GtkLabel">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">False</property>
+-                        <property name="label" translatable="yes">Product</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">0</property>
+-                      </packing>
+-                    </child>
+-                    <child>
+-                      <object class="GtkEntry" id="prod">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">True</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">1</property>
+-                      </packing>
+-                    </child>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">4</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkBox" id="snumber">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="homogeneous">True</property>
+-                    <child>
+-                      <object class="GtkLabel">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">False</property>
+-                        <property name="label" translatable="yes">Serial No.</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">0</property>
+-                      </packing>
+-                    </child>
+-                    <child>
+-                      <object class="GtkEntry" id="serialno">
+-                        <property name="visible">True</property>
+-                        <property name="can-focus">True</property>
+-                      </object>
+-                      <packing>
+-                        <property name="expand">True</property>
+-                        <property name="fill">True</property>
+-                        <property name="position">1</property>
+-                      </packing>
+-                    </child>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">5</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkFileChooserButton" id="filechooser">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="title" translatable="yes"/>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">6</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkButton" id="enable">
+-                    <property name="label" translatable="yes">SET USB FUNCTION</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">7</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkButton" id="disable">
+-                    <property name="label" translatable="yes">DISABLE ALL</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">8</property>
+-                  </packing>
+-                </child>
++              </object>
++            </child>
++          </object>
++          <packing>
++            <property name="position">1</property>
++            <property name="tab-expand">True</property>
++          </packing>
++        </child>
++        <child type="tab">
++          <object class="GtkLabel" id="arsenal_l">
++            <property name="visible">True</property>
++            <property name="can-focus">False</property>
++            <property name="label" translatable="yes">USB Arsenal</property>
++          </object>
++          <packing>
++            <property name="position">1</property>
++            <property name="tab-fill">False</property>
++          </packing>
++        </child>
++        <child>
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="ducky_tab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="orientation">vertical</property>
++                <property name="spacing">5</property>
+@@ -505 +584,262 @@
+-                      <object class="GtkTextView" id="status">
++                      <object class="GtkTextView" id="ducky_editor">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="wrap-mode">word</property>
++                        <property name="monospace">True</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">True</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="homogeneous">True</property>
++                    <child>
++                      <object class="GtkButton" id="open">
++                        <property name="label" translatable="yes">OPEN</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkButton" id="clear">
++                        <property name="label" translatable="yes">CLEAR</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkButton" id="save">
++                        <property name="label" translatable="yes">SAVE</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">2</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkButton" id="inject">
++                        <property name="label" translatable="yes">INJECT</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">3</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="padding">2</property>
++                    <property name="position">3</property>
++                  </packing>
++                </child>
++              </object>
++            </child>
++          </object>
++          <packing>
++            <property name="position">2</property>
++            <property name="tab-expand">True</property>
++          </packing>
++        </child>
++        <child type="tab">
++          <object class="GtkLabel" id="ducky_l">
++            <property name="visible">True</property>
++            <property name="can-focus">False</property>
++            <property name="label" translatable="yes">Ducky</property>
++          </object>
++          <packing>
++            <property name="position">2</property>
++            <property name="tab-fill">False</property>
++          </packing>
++        </child>
++        <child>
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="badbt_tab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="orientation">vertical</property>
++                <property name="spacing">5</property>
++                <child>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="homogeneous">True</property>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes">Bluetooth Interface</property>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkComboBoxText" id="btiface">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="active">0</property>
++                        <items>
++                          <item id="null" translatable="yes">None</item>
++                        </items>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="homogeneous">True</property>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes">Bluetooth Name</property>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkEntry" id="btname">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="homogeneous">True</property>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes">Start BadBT Server</property>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkSwitch" id="btsrvswitch">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">False</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="homogeneous">True</property>
++                    <child>
++                      <object class="GtkLabel">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                        <property name="label" translatable="yes">Enable BTDucky</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkSwitch" id="btdswitch">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">False</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">3</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkScrolledWindow">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="shadow-type">in</property>
++                    <child>
++                      <object class="GtkTextView" id="badbt_status">
+@@ -518,306 +858,4 @@
+-                    <property name="position">9</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">True</property>
+-                <property name="fill">True</property>
+-                <property name="position">1</property>
+-              </packing>
+-            </child>
+-          </object>
+-          <packing>
+-            <property name="position">1</property>
+-            <property name="tab-expand">True</property>
+-          </packing>
+-        </child>
+-        <child type="tab">
+-          <object class="GtkLabel" id="arsenal_l">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="label" translatable="yes">USB Arsenal</property>
+-          </object>
+-          <packing>
+-            <property name="position">1</property>
+-            <property name="tab-fill">False</property>
+-          </packing>
+-        </child>
+-        <child>
+-          <object class="GtkBox" id="ducky_tab">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <property name="spacing">5</property>
+-            <child>
+-              <object class="GtkScrolledWindow">
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="shadow-type">in</property>
+-                <child>
+-                  <object class="GtkTextView" id="ducky_editor">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="wrap-mode">word</property>
+-                    <property name="monospace">True</property>
+-                  </object>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">True</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="homogeneous">True</property>
+-                <child>
+-                  <object class="GtkButton" id="open">
+-                    <property name="label" translatable="yes">OPEN</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkButton" id="clear">
+-                    <property name="label" translatable="yes">CLEAR</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkButton" id="save">
+-                    <property name="label" translatable="yes">SAVE</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">2</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkButton" id="inject">
+-                    <property name="label" translatable="yes">INJECT</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">3</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="padding">2</property>
+-                <property name="position">3</property>
+-              </packing>
+-            </child>
+-          </object>
+-          <packing>
+-            <property name="position">2</property>
+-            <property name="tab-expand">True</property>
+-          </packing>
+-        </child>
+-        <child type="tab">
+-          <object class="GtkLabel" id="ducky_l">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="label" translatable="yes">Ducky</property>
+-          </object>
+-          <packing>
+-            <property name="position">2</property>
+-            <property name="tab-fill">False</property>
+-          </packing>
+-        </child>
+-        <child>
+-          <object class="GtkBox" id="badbt_tab">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <property name="spacing">5</property>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="homogeneous">True</property>
+-                <child>
+-                  <object class="GtkLabel">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="label" translatable="yes">Bluetooth Interface</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">True</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkComboBoxText" id="btiface">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="active">0</property>
+-                    <items>
+-                      <item id="null" translatable="yes">None</item>
+-                    </items>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">True</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="homogeneous">True</property>
+-                <child>
+-                  <object class="GtkLabel">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="label" translatable="yes">Bluetooth Name</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">True</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkEntry" id="btname">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">True</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">1</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="homogeneous">True</property>
+-                <child>
+-                  <object class="GtkLabel">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="label" translatable="yes">Start BadBT Server</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">True</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkSwitch" id="btsrvswitch">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">False</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">2</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="homogeneous">True</property>
+-                <child>
+-                  <object class="GtkLabel">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <property name="label" translatable="yes">Enable BTDucky</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkSwitch" id="btdswitch">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">False</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">3</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkScrolledWindow">
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="shadow-type">in</property>
+-                <child>
+-                  <object class="GtkTextView" id="badbt_status">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="editable">False</property>
+-                    <property name="wrap-mode">word</property>
+-                    <property name="cursor-visible">False</property>
+-                    <property name="monospace">True</property>
+-                  </object>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">True</property>
+-                <property name="fill">True</property>
+-                <property name="position">4</property>
+-              </packing>
++                    <property name="position">4</property>
++                  </packing>
++                </child>
++              </object>
+@@ -842,87 +880,8 @@
+-          <object class="GtkBox" id="macchanger_tab">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <property name="spacing">5</property>
+-            <child>
+-              <object class="GtkLabel">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="xpad">5</property>
+-                <property name="label" translatable="yes">Select Interface:</property>
+-                <property name="xalign">0</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkComboBoxText" id="maciface">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="border-width">0</property>
+-                <property name="active">0</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">1</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkLabel">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="xpad">5</property>
+-                <property name="label" translatable="yes">Current MAC:</property>
+-                <property name="xalign">0</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">2</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkEntry" id="currentmac">
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="editable">False</property>
+-                <property name="caps-lock-warning">False</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">3</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkLabel">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="xpad">5</property>
+-                <property name="label" translatable="yes">New Mac:</property>
+-                <property name="xalign">0</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">4</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkEntry" id="newmac">
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="caps-lock-warning">False</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">5</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="macchanger_tab">
+@@ -934,2 +893,194 @@
+-                  <object class="GtkButton" id="btn_ranmac">
+-                    <property name="label" translatable="yes">GENERATE RANDOM</property>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="xpad">5</property>
++                    <property name="label" translatable="yes">Select Interface:</property>
++                    <property name="xalign">0</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkComboBoxText" id="maciface">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="border-width">0</property>
++                    <property name="active">0</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="xpad">5</property>
++                    <property name="label" translatable="yes">Current MAC:</property>
++                    <property name="xalign">0</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkEntry" id="currentmac">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="editable">False</property>
++                    <property name="caps-lock-warning">False</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">3</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="xpad">5</property>
++                    <property name="label" translatable="yes">New Mac:</property>
++                    <property name="xalign">0</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">4</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkEntry" id="newmac">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="caps-lock-warning">False</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">5</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="orientation">vertical</property>
++                    <property name="spacing">5</property>
++                    <child>
++                      <object class="GtkButton" id="btn_ranmac">
++                        <property name="label" translatable="yes">GENERATE RANDOM</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkButton" id="btn_chmac">
++                        <property name="label" translatable="yes">CHANGE MAC</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkButton" id="btn_rstmac">
++                        <property name="label" translatable="yes">RESET</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">2</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="pack-type">end</property>
++                    <property name="position">6</property>
++                  </packing>
++                </child>
++              </object>
++            </child>
++          </object>
++          <packing>
++            <property name="position">4</property>
++            <property name="tab-expand">True</property>
++          </packing>
++        </child>
++        <child type="tab">
++          <object class="GtkLabel" id="macchanger_l">
++            <property name="visible">True</property>
++            <property name="can-focus">False</property>
++            <property name="label" translatable="yes">MAC Changer</property>
++          </object>
++          <packing>
++            <property name="position">4</property>
++            <property name="tab-fill">False</property>
++          </packing>
++        </child>
++        <child>
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="deauther_tab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="orientation">vertical</property>
++                <property name="spacing">5</property>
++                <child>
++                  <object class="GtkLabel">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="xpad">5</property>
++                    <property name="label" translatable="yes">Select Interface:</property>
++                    <property name="xalign">0</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">0</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkComboBoxText" id="deauther_iface">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="border-width">0</property>
++                    <property name="active">0</property>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkButton" id="btn_deauther_scan">
++                    <property name="label" translatable="yes">Scan Networks</property>
+@@ -943,6 +1094,66 @@
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkButton" id="btn_chmac">
+-                    <property name="label" translatable="yes">CHANGE MAC</property>
++                    <property name="position">2</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkScrolledWindow">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="shadow-type">in</property>
++                    <child>
++                      <object class="GtkTextView" id="deauther_display">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="editable">False</property>
++                        <property name="wrap-mode">word</property>
++                        <property name="cursor-visible">False</property>
++                        <property name="accepts-tab">False</property>
++                        <property name="monospace">True</property>
++                      </object>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">True</property>
++                    <property name="fill">True</property>
++                    <property name="position">3</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkBox">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <property name="spacing">5</property>
++                    <child>
++                      <object class="GtkEntry" id="deauth_channel">
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="caps-lock-warning">False</property>
++                        <property name="placeholder-text" translatable="yes">Channel</property>
++                        <property name="input-purpose">digits</property>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                    <child>
++                      <object class="GtkComboBoxText" id="deauth_mon_mode">
++                        <property name="visible">True</property>
++                        <property name="can-focus">False</property>
++                      </object>
++                      <packing>
++                        <property name="expand">False</property>
++                        <property name="fill">True</property>
++                        <property name="position">1</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">4</property>
++                  </packing>
++                </child>
++                <child>
++                  <object class="GtkButton" id="btn_deauth">
++                    <property name="label" translatable="yes">Start Deauther</property>
+@@ -956,159 +1167,4 @@
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkButton" id="btn_rstmac">
+-                    <property name="label" translatable="yes">RESET</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">True</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">2</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="pack-type">end</property>
+-                <property name="position">6</property>
+-              </packing>
+-            </child>
+-          </object>
+-          <packing>
+-            <property name="position">4</property>
+-            <property name="tab-expand">True</property>
+-          </packing>
+-        </child>
+-        <child type="tab">
+-          <object class="GtkLabel" id="macchanger_l">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="label" translatable="yes">MAC Changer</property>
+-          </object>
+-          <packing>
+-            <property name="position">4</property>
+-            <property name="tab-fill">False</property>
+-          </packing>
+-        </child>
+-        <child>
+-          <object class="GtkBox" id="deauther_tab">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <property name="spacing">5</property>
+-            <child>
+-              <object class="GtkLabel">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="xpad">5</property>
+-                <property name="label" translatable="yes">Select Interface:</property>
+-                <property name="xalign">0</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkComboBoxText" id="deauther_iface">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="border-width">0</property>
+-                <property name="active">0</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">1</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkButton" id="btn_deauther_scan">
+-                <property name="label" translatable="yes">Scan Networks</property>
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="receives-default">True</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">2</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkScrolledWindow">
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="shadow-type">in</property>
+-                <child>
+-                  <object class="GtkTextView" id="deauther_display">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="editable">False</property>
+-                    <property name="wrap-mode">word</property>
+-                    <property name="cursor-visible">False</property>
+-                    <property name="accepts-tab">False</property>
+-                    <property name="monospace">True</property>
+-                  </object>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">True</property>
+-                <property name="fill">True</property>
+-                <property name="position">3</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <property name="spacing">5</property>
+-                <child>
+-                  <object class="GtkEntry" id="deauth_channel">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="caps-lock-warning">False</property>
+-                    <property name="placeholder-text" translatable="yes">Channel</property>
+-                    <property name="input-purpose">digits</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">True</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">0</property>
+-                  </packing>
+-                </child>
+-                <child>
+-                  <object class="GtkComboBoxText" id="deauth_mon_mode">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                  </object>
+-                  <packing>
+-                    <property name="expand">False</property>
+-                    <property name="fill">True</property>
+-                    <property name="position">1</property>
+-                  </packing>
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">4</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkButton" id="btn_deauth">
+-                <property name="label" translatable="yes">Start Deauther</property>
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="receives-default">True</property>
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">5</property>
+-              </packing>
++                    <property name="position">5</property>
++                  </packing>
++                </child>
++              </object>
+@@ -1134,15 +1190,18 @@
+-          <object class="GtkBox" id="ccmds_tab">
+-            <property name="visible">True</property>
+-            <property name="can-focus">False</property>
+-            <property name="orientation">vertical</property>
+-            <child>
+-              <object class="GtkScrolledWindow">
+-                <property name="visible">True</property>
+-                <property name="can-focus">True</property>
+-                <property name="shadow-type">in</property>
+-                <child>
+-                  <object class="GtkViewport">
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">False</property>
+-                    <child>
+-                      <object class="GtkBox" id="ccmds_list">
++          <object class="GtkScrolledWindow">
++            <property name="visible">True</property>
++            <property name="can-focus">True</property>
++            <property name="hscrollbar-policy">never</property>
++            <property name="vscrollbar-policy">automatic</property>
++            <property name="propagate-natural-height">False</property>
++            <child>
++              <object class="GtkBox" id="ccmds_tab">
++                <property name="visible">True</property>
++                <property name="can-focus">False</property>
++                <property name="orientation">vertical</property>
++                <child>
++                  <object class="GtkScrolledWindow">
++                    <property name="visible">True</property>
++                    <property name="can-focus">True</property>
++                    <property name="shadow-type">in</property>
++                    <child>
++                      <object class="GtkViewport">
+@@ -1151,2 +1209,0 @@
+-                        <property name="orientation">vertical</property>
+-                        <property name="spacing">5</property>
+@@ -1154 +1211,9 @@
+-                          <placeholder/>
++                          <object class="GtkBox" id="ccmds_list">
++                            <property name="visible">True</property>
++                            <property name="can-focus">False</property>
++                            <property name="orientation">vertical</property>
++                            <property name="spacing">5</property>
++                            <child>
++                              <placeholder />
++                            </child>
++                          </object>
+@@ -1159,19 +1223,0 @@
+-                </child>
+-              </object>
+-              <packing>
+-                <property name="expand">True</property>
+-                <property name="fill">True</property>
+-                <property name="position">0</property>
+-              </packing>
+-            </child>
+-            <child>
+-              <object class="GtkBox" id="ccmds_action">
+-                <property name="visible">True</property>
+-                <property name="can-focus">False</property>
+-                <child>
+-                  <object class="GtkButton" id="btn_ccmd_add">
+-                    <property name="label" translatable="yes">Add</property>
+-                    <property name="visible">True</property>
+-                    <property name="can-focus">True</property>
+-                    <property name="receives-default">True</property>
+-                  </object>
+@@ -1184,6 +1230,25 @@
+-              </object>
+-              <packing>
+-                <property name="expand">False</property>
+-                <property name="fill">True</property>
+-                <property name="position">1</property>
+-              </packing>
++                <child>
++                  <object class="GtkBox" id="ccmds_action">
++                    <property name="visible">True</property>
++                    <property name="can-focus">False</property>
++                    <child>
++                      <object class="GtkButton" id="btn_ccmd_add">
++                        <property name="label" translatable="yes">Add</property>
++                        <property name="visible">True</property>
++                        <property name="can-focus">True</property>
++                        <property name="receives-default">True</property>
++                      </object>
++                      <packing>
++                        <property name="expand">True</property>
++                        <property name="fill">True</property>
++                        <property name="position">0</property>
++                      </packing>
++                    </child>
++                  </object>
++                  <packing>
++                    <property name="expand">False</property>
++                    <property name="fill">True</property>
++                    <property name="position">1</property>
++                  </packing>
++                </child>
++              </object>
+@@ -1250 +1315 @@
+-</interface>
++</interface>
+\ No newline at end of file

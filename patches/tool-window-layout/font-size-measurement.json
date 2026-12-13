@@ -1,0 +1,44 @@
+{
+  "baseline-0.png": {
+    "size": [
+      1080,
+      2400
+    ],
+    "footer_glyph_height_px": 41
+  },
+  "baseline-1.png": {
+    "size": [
+      2400,
+      1080
+    ],
+    "footer_glyph_height_px": 32
+  },
+  "baseline-2.png": {
+    "size": [
+      1080,
+      2400
+    ],
+    "footer_glyph_height_px": 32
+  },
+  "adaptive-0.png": {
+    "size": [
+      1080,
+      2400
+    ],
+    "footer_glyph_height_px": 41
+  },
+  "adaptive-1.png": {
+    "size": [
+      2400,
+      1080
+    ],
+    "footer_glyph_height_px": 41
+  },
+  "adaptive-2.png": {
+    "size": [
+      1080,
+      2400
+    ],
+    "footer_glyph_height_px": 41
+  }
+}

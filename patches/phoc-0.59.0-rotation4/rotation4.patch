@@ -1,0 +1,600 @@
+--- a/src/output.c
++++ b/src/output.c
+@@ -22,6 +22,13 @@
+ #include "utils.h"
+ #include "xwayland-surface.h"
+ 
++#include <math.h>
++#include <drm_fourcc.h>
++#include <wlr/render/allocator.h>
++#include <wlr/render/drm_format_set.h>
++#include <wlr/render/gles2.h>
++#include <wlr/render/wlr_texture.h>
++#include <wlr/types/wlr_buffer.h>
+ #include <stdbool.h>
+ #include <stdlib.h>
+ #include <time.h>
+@@ -75,6 +82,34 @@
+   PhocLayoutTransaction *transaction;
+   gboolean modeset_shield;
+ 
++  /* A locked frame stays on the GPU; no periodic screen copying is needed. */
++  struct wlr_buffer *last_buffer;
++  struct wlr_buffer *rotation_buffer;
++  struct wlr_texture *rotation_texture;
++  gint64 rotation_started_us;
++  double rotation_angle;
++  guint rotation_callback;
++  guint rotation_frames;
++  guint rotation_ready_frames;
++  gint64 rotation_new_ready_us;
++  double rotation_origin_angle, rotation_target_angle;
++  double rotation_initial_velocity, rotation_visual_angle, rotation_velocity;
++  double rotation_render_angle, rotation_render_velocity;
++  gboolean rotation_scene_dirty, rotation_internal_damage;
++  struct wlr_buffer *rotation_backdrop_buffer;
++  struct wlr_texture *rotation_backdrop_texture;
++  struct wl_listener rotation_present;
++  guint rotation_start_seq, rotation_present_count, rotation_interval_count;
++  gint64 rotation_request_us, rotation_last_present_us, rotation_first_present_us;
++  guint64 rotation_intervals[256], rotation_max_interval;
++
++  enum wl_output_transform rotation_source_transform;
++  struct wlr_buffer *rotation_scene_buffer;
++  struct wlr_texture *rotation_scene_texture;
++  struct wlr_render_color rotation_background;
++  enum wl_output_transform last_transform;
++
++
+   GSList  *blings;          /* (element-type: PhocBling) */
+   GSList  *debug_damage;    /* (element-type: PhocDebugDamageRegion) */
+ 
+@@ -92,6 +127,9 @@
+                                                 phoc_output_animatable_interface_init))
+ 
+ #define PHOC_OUTPUT_SELF(p) PHOC_PRIV_CONTAINER(PHOC_OUTPUT, PhocOutput, (p))
++
++static gboolean render_rotation_scene (PhocOutput *self);
++static void rotation_spring_state (PhocOutput *self, gint64 now, double *position, double *velocity);
+ 
+ static void phoc_output_for_each_surface (PhocOutput          *self,
+                                           PhocSurfaceIterator  iterator,
+@@ -296,6 +334,7 @@
+   wl_list_init (&priv->frame.link);
+   wl_list_init (&priv->needs_frame.link);
+   wl_list_init (&priv->request_state.link);
++  wl_list_init (&priv->rotation_present.link);
+   wl_list_init (&self->commit.link);
+   wl_list_init (&self->output_destroy.link);
+ 
+@@ -349,6 +388,7 @@
+     phoc_view_set_fullscreen (self->fullscreen_view, false, NULL);
+ 
+   wl_list_remove (&priv->request_state.link);
++  wl_list_remove (&priv->rotation_present.link);
+   wl_list_remove (&priv->damage.link);
+   wl_list_remove (&priv->frame.link);
+   wl_list_remove (&priv->needs_frame.link);
+@@ -559,7 +599,7 @@
+   PhocServer *server = phoc_server_get_default ();
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+   struct wlr_output *wlr_output = self->wlr_output;
+-  bool needs_frame, scanned_out = false;
++  bool needs_frame, scanned_out = false, rotation_scene_ready = false;
+   pixman_region32_t buffer_damage;
+   PhocRenderContext render_context;
+   struct wlr_buffer *buffer;
+@@ -583,11 +623,17 @@
+   wlr_output_state_set_damage (&pending, &priv->damage_ring.current);
+ 
+   /* Check if we can delegate the fullscreen surface to the output */
+-  if (self->fullscreen_view)
++  if (self->fullscreen_view && !priv->rotation_texture)
+     scanned_out = scan_out_fullscreen_view (self, self->fullscreen_view, &pending);
+ 
+   if (scanned_out)
+     goto out;
++
++  if (priv->rotation_texture) {
++    rotation_scene_ready = render_rotation_scene (self);
++    if (!rotation_scene_ready)
++      phoc_output_cancel_rotation (self);
++  }
+ 
+   if (!wlr_output_configure_primary_swapchain (wlr_output, &pending, &wlr_output->swapchain))
+     goto out;
+@@ -611,7 +657,10 @@
+     .alpha = 1.0,
+     .render_pass = render_pass,
+   };
+-  phoc_renderer_render_output (phoc_server_get_renderer (server), self, &render_context);
++  if (rotation_scene_ready)
++    phoc_output_render_rotation (self, &render_context);
++  else
++    phoc_renderer_render_output (phoc_server_get_renderer (server), self, &render_context);
+   render_cutouts (self, &render_context);
+ 
+   pixman_region32_fini (&buffer_damage);
+@@ -664,7 +713,9 @@
+   /* Ensure the cutouts are drawn */
+   if (G_UNLIKELY (priv->cutouts_texture)) {
+     struct wlr_box box = { 0, 0, priv->cutouts_texture->width, priv->cutouts_texture->height };
++    priv->rotation_internal_damage = TRUE;
+     phoc_output_damage_box (self, &box);
++    priv->rotation_internal_damage = FALSE;
+   }
+ 
+   build_debug_damage_tracking (self);
+@@ -709,6 +760,316 @@
+ }
+ 
+ 
++
++static void
++rotation_damage (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  gboolean previous = priv->rotation_internal_damage;
++  priv->rotation_internal_damage = TRUE;
++  phoc_output_damage_whole (self);
++  priv->rotation_internal_damage = previous;
++}
++
++static void
++rotation_presented (struct wl_listener *listener, void *data)
++{
++  PhocOutputPrivate *priv = wl_container_of (listener, priv, rotation_present);
++  struct wlr_output_event_present *event = data;
++  gint64 now;
++  if (!priv->rotation_texture || !event->presented ||
++      event->commit_seq <= priv->rotation_start_seq)
++    return;
++  now = (gint64) event->when.tv_sec * 1000000 + event->when.tv_nsec / 1000;
++  if (now < priv->rotation_request_us)
++    return;
++  if (!priv->rotation_present_count)
++    priv->rotation_first_present_us = now - priv->rotation_request_us;
++  if (priv->rotation_last_present_us && now > priv->rotation_last_present_us) {
++    guint64 delta = now - priv->rotation_last_present_us;
++    priv->rotation_max_interval = MAX (priv->rotation_max_interval, delta);
++    if (priv->rotation_interval_count < G_N_ELEMENTS (priv->rotation_intervals))
++      priv->rotation_intervals[priv->rotation_interval_count++] = delta;
++  }
++  priv->rotation_last_present_us = now;
++  priv->rotation_present_count++;
++}
++
++static int
++compare_intervals (const void *a, const void *b)
++{
++  guint64 x = *(const guint64 *) a, y = *(const guint64 *) b;
++  return (x > y) - (x < y);
++}
++
++static void
++rotation_metrics (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  guint n = priv->rotation_interval_count;
++  if (n) qsort (priv->rotation_intervals, n, sizeof (guint64), compare_intervals);
++  g_message ("Rotation transition complete: %u rendered frames; %u presentations; first %.2f ms; p50 %.2f ms; p95 %.2f ms; max %.2f ms",
++             priv->rotation_frames, priv->rotation_present_count,
++             priv->rotation_first_present_us / 1000.0,
++             n ? priv->rotation_intervals[n / 2] / 1000.0 : 0.0,
++             n ? priv->rotation_intervals[(n - 1) * 95 / 100] / 1000.0 : 0.0,
++             priv->rotation_max_interval / 1000.0);
++}
++
++
++
++static void
++clear_rotation_frame (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  g_clear_pointer (&priv->rotation_backdrop_texture, wlr_texture_destroy);
++  g_clear_pointer (&priv->rotation_backdrop_buffer, wlr_buffer_drop);
++  g_clear_pointer (&priv->rotation_scene_texture, wlr_texture_destroy);
++  g_clear_pointer (&priv->rotation_scene_buffer, wlr_buffer_drop);
++  g_clear_pointer (&priv->rotation_texture, wlr_texture_destroy);
++  g_clear_pointer (&priv->rotation_buffer, wlr_buffer_unlock);
++}
++
++void
++phoc_output_cancel_rotation (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  if (priv->rotation_callback) {
++    phoc_output_remove_frame_callback (self, priv->rotation_callback);
++    priv->rotation_callback = 0;
++  }
++  clear_rotation_frame (self);
++  g_clear_pointer (&priv->last_buffer, wlr_buffer_unlock);
++}
++
++static gboolean
++rotation_tick (PhocAnimatable *animatable, guint64 last_frame, gpointer data)
++{
++  PhocOutput *self = PHOC_OUTPUT (animatable);
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  rotation_damage (self);
++  if (priv->rotation_new_ready_us == 0) {
++    if (phoc_layout_transaction_is_active (phoc_layout_transaction_get_default ())) {
++      priv->rotation_ready_frames = 0;
++    } else if (priv->rotation_scene_texture && ++priv->rotation_ready_frames >= 3) {
++      priv->rotation_new_ready_us = g_get_monotonic_time ();
++    }
++  }
++  double position, velocity;
++  rotation_spring_state (self, g_get_monotonic_time (), &position, &velocity);
++  if (fabs (priv->rotation_angle - position) < 0.001 && fabs (velocity) < 0.02 &&
++      priv->rotation_new_ready_us &&
++      g_get_monotonic_time () - priv->rotation_new_ready_us >= 160000) {
++    priv->rotation_visual_angle = priv->rotation_target_angle;
++    priv->rotation_velocity = 0;
++    rotation_metrics (self);
++    priv->rotation_callback = 0;
++    clear_rotation_frame (self);
++    return G_SOURCE_REMOVE;
++  }
++  return G_SOURCE_CONTINUE;
++}
++
++static gboolean
++start_rotation (PhocOutput *self, enum wl_output_transform previous,
++                enum wl_output_transform next)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
++  gint64 requested = g_get_monotonic_time ();
++  gboolean active = priv->rotation_texture != NULL;
++  double origin = active ? priv->rotation_visual_angle : -(double) previous * G_PI_2;
++  double initial_velocity = active ? priv->rotation_velocity : 0;
++  double target = -(double) next * G_PI_2;
++
++  if (previous == next || previous > WL_OUTPUT_TRANSFORM_270 ||
++      next > WL_OUTPUT_TRANSFORM_270 || !priv->last_buffer ||
++      !self->wlr_output->enabled || phoc_output_shield_is_raised (priv->shield) ||
++      !phoc_desktop_get_enable_animations (desktop) ||
++      !wlr_renderer_is_gles2 (self->wlr_output->renderer))
++    return FALSE;
++
++  if (priv->rotation_callback) {
++    phoc_output_remove_frame_callback (self, priv->rotation_callback);
++    priv->rotation_callback = 0;
++  }
++  clear_rotation_frame (self);
++  gint64 cleared_us = g_get_monotonic_time ();
++  priv->rotation_buffer = wlr_buffer_lock (priv->last_buffer);
++  priv->rotation_texture = wlr_texture_from_buffer (self->wlr_output->renderer,
++                                                   priv->rotation_buffer);
++  if (!priv->rotation_texture) {
++    clear_rotation_frame (self);
++    return FALSE;
++  }
++
++  gint64 imported_us = g_get_monotonic_time ();
++  target = origin + remainder (target - origin, 2 * G_PI);
++  priv->rotation_angle = target - origin;
++  priv->rotation_origin_angle = origin;
++  priv->rotation_target_angle = target;
++  priv->rotation_initial_velocity = initial_velocity;
++  priv->rotation_visual_angle = origin;
++  priv->rotation_velocity = initial_velocity;
++  priv->rotation_scene_dirty = TRUE;
++  priv->rotation_request_us = requested;
++  priv->rotation_start_seq = self->wlr_output->commit_seq;
++  priv->rotation_present_count = priv->rotation_interval_count = 0;
++  priv->rotation_last_present_us = priv->rotation_first_present_us = 0;
++  priv->rotation_max_interval = 0;
++  priv->rotation_started_us = g_get_monotonic_time ();
++  priv->rotation_ready_frames = 0;
++  priv->rotation_new_ready_us = 0;
++  priv->rotation_source_transform = wlr_output_transform_invert ((next - previous + 4) % 4);
++  priv->rotation_background = (struct wlr_render_color) { 0.04f, 0.04f, 0.04f, 1.0f };
++  /* A tiny GPU-only backdrop avoids synchronous pixel readbacks. */
++  PhocRenderer *renderer = phoc_server_get_renderer (phoc_server_get_default ());
++  struct wlr_drm_format_set formats = {0};
++  wlr_drm_format_set_add (&formats, DRM_FORMAT_ARGB8888, DRM_FORMAT_MOD_LINEAR);
++  priv->rotation_backdrop_buffer = wlr_allocator_create_buffer (
++    phoc_renderer_get_wlr_allocator (renderer), 32, 72,
++    wlr_drm_format_set_get (&formats, DRM_FORMAT_ARGB8888));
++  wlr_drm_format_set_finish (&formats);
++  gint64 allocated_us = g_get_monotonic_time ();
++  if (priv->rotation_backdrop_buffer) {
++    struct wlr_render_pass *pass = wlr_renderer_begin_buffer_pass (
++      self->wlr_output->renderer, priv->rotation_backdrop_buffer, NULL);
++    if (pass) {
++      wlr_render_pass_add_texture (pass, &(struct wlr_render_texture_options) {
++        .texture = priv->rotation_texture, .dst_box = { .width = 32, .height = 72 },
++        .filter_mode = WLR_SCALE_FILTER_BILINEAR, .blend_mode = WLR_RENDER_BLEND_MODE_NONE,
++      });
++      if (wlr_render_pass_submit (pass))
++        priv->rotation_backdrop_texture = wlr_texture_from_buffer (
++          self->wlr_output->renderer, priv->rotation_backdrop_buffer);
++    }
++  }
++  priv->rotation_started_us = g_get_monotonic_time ();
++  priv->rotation_frames = 0;
++  priv->rotation_callback = phoc_output_add_frame_callback (
++    self, PHOC_ANIMATABLE (self), rotation_tick, NULL, NULL);
++  rotation_damage (self);
++  g_message ("Smooth rotation %u -> %u: velocity-preserving spring, damage-cached scenes; prepare %.2f ms (clear %.2f, import %.2f, allocate %.2f, backdrop %.2f)", previous, next,
++             (g_get_monotonic_time () - requested) / 1000.0,
++             (cleared_us - requested) / 1000.0, (imported_us - cleared_us) / 1000.0,
++             (allocated_us - imported_us) / 1000.0,
++             (priv->rotation_started_us - allocated_us) / 1000.0);
++  return TRUE;
++}
++
++/* Analytic damped spring; re-targeting preserves the current angular velocity. */
++static void
++rotation_spring_state (PhocOutput *self, gint64 now, double *position, double *velocity)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  double t = MAX (0.0, (now - priv->rotation_started_us) / 1000000.0);
++  const double omega = 16.0, damping = 0.90;
++  double decay = omega * damping, frequency = omega * sqrt (1.0 - damping * damping);
++  double a = -priv->rotation_angle;
++  double b = (priv->rotation_initial_velocity + decay * a) / frequency;
++  double c = cos (frequency * t), s = sin (frequency * t), e = exp (-decay * t);
++  *position = priv->rotation_angle + e * (a * c + b * s);
++  *velocity = e * ((-decay * a + frequency * b) * c + (-decay * b - frequency * a) * s);
++}
++
++static gboolean
++render_rotation_scene (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  PhocRenderer *renderer = phoc_server_get_renderer (phoc_server_get_default ());
++  struct wlr_drm_format_set formats = {0};
++  struct wlr_render_pass *pass;
++  pixman_region32_t damage;
++  PhocRenderContext context;
++  gboolean submitted;
++  int width = self->wlr_output->width, height = self->wlr_output->height;
++
++  if (priv->rotation_scene_texture && !priv->rotation_scene_dirty)
++    return TRUE;
++  if (!priv->rotation_scene_buffer) {
++    wlr_drm_format_set_add (&formats, DRM_FORMAT_ARGB8888, DRM_FORMAT_MOD_LINEAR);
++    priv->rotation_scene_buffer = wlr_allocator_create_buffer (
++      phoc_renderer_get_wlr_allocator (renderer), width, height,
++      wlr_drm_format_set_get (&formats, DRM_FORMAT_ARGB8888));
++    wlr_drm_format_set_finish (&formats);
++    if (!priv->rotation_scene_buffer)
++      return FALSE;
++  }
++  pass = wlr_renderer_begin_buffer_pass (self->wlr_output->renderer,
++                                         priv->rotation_scene_buffer, NULL);
++  if (!pass)
++    return FALSE;
++  pixman_region32_init_rect (&damage, 0, 0, width, height);
++  context = (PhocRenderContext) { .output = self, .damage = &damage,
++                                 .alpha = 1.0, .render_pass = pass };
++  phoc_renderer_render_output (renderer, self, &context);
++  render_cutouts (self, &context);
++  submitted = wlr_render_pass_submit (pass);
++  pixman_region32_fini (&damage);
++  if (!submitted)
++    return FALSE;
++  if (!priv->rotation_scene_texture)
++    priv->rotation_scene_texture = wlr_texture_from_buffer (self->wlr_output->renderer,
++                                                            priv->rotation_scene_buffer);
++  priv->rotation_scene_dirty = FALSE;
++  return priv->rotation_scene_texture != NULL;
++}
++
++void
++phoc_output_render_rotation (PhocOutput *self, PhocRenderContext *ctx)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  double progress, angle, velocity, width, height, mix, old_fade;
++  float alpha, old_alpha;
++  struct wlr_box old_box, new_box;
++
++  if (!priv->rotation_texture)
++    return;
++  rotation_spring_state (self, g_get_monotonic_time (), &angle, &velocity);
++  progress = fabs (priv->rotation_angle) > 0.000001 ?
++    CLAMP (angle / priv->rotation_angle, 0.0, 1.0) : 1.0;
++  priv->rotation_render_angle = priv->rotation_origin_angle + angle;
++  priv->rotation_render_velocity = velocity;
++  width = self->wlr_output->width;
++  height = self->wlr_output->height;
++  old_box = (struct wlr_box) { .width = width, .height = height };
++  new_box = old_box;
++
++
++  wlr_render_pass_add_rect (ctx->render_pass, &(struct wlr_render_rect_options) {
++    .box = { .width = width, .height = height },
++    .color = priv->rotation_background,
++    .blend_mode = WLR_RENDER_BLEND_MODE_NONE,
++  });
++  if (priv->rotation_backdrop_texture)
++    wlr_render_pass_add_texture (ctx->render_pass, &(struct wlr_render_texture_options) {
++      .texture = priv->rotation_backdrop_texture,
++      .dst_box = { .width = width, .height = height },
++      .filter_mode = WLR_SCALE_FILTER_BILINEAR, .blend_mode = WLR_RENDER_BLEND_MODE_NONE,
++    });
++  /* The target scene uses the same physical canvas and the remaining rotation. */
++  old_fade = CLAMP ((progress - 0.5) / 0.5, 0.0, 1.0);
++  double ready_mix = priv->rotation_new_ready_us ?
++    CLAMP ((g_get_monotonic_time () - priv->rotation_new_ready_us) / 160000.0, 0.0, 1.0) : 0;
++  ready_mix = ready_mix * ready_mix * (3.0 - 2.0 * ready_mix);
++  old_alpha = 1.0 - old_fade * old_fade * (3.0 - 2.0 * old_fade) * ready_mix;
++  wlr_render_pass_add_texture (ctx->render_pass, &(struct wlr_render_texture_options) {
++    .texture = priv->rotation_texture, .dst_box = old_box, .rotation = angle,
++    .alpha = &old_alpha, .filter_mode = WLR_SCALE_FILTER_BILINEAR,
++  });
++  mix = CLAMP ((progress - 0.10) / 0.40, 0.0, 1.0);
++  mix = mix * mix * (3.0 - 2.0 * mix);
++  alpha = mix * ready_mix;
++  if (alpha > 0 && priv->rotation_scene_texture)
++    wlr_render_pass_add_texture (ctx->render_pass, &(struct wlr_render_texture_options) {
++      .texture = priv->rotation_scene_texture, .dst_box = new_box,
++      .rotation = angle - priv->rotation_angle, .alpha = &alpha,
++      .filter_mode = WLR_SCALE_FILTER_BILINEAR,
++    });
++  priv->rotation_frames++;
++}
++
++
+ static void
+ phoc_output_handle_commit (struct wl_listener *listener, void *data)
+ {
+@@ -716,6 +1077,25 @@
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+   PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
+   struct wlr_output_event_commit *event = data;
++  gboolean rotation_started = FALSE;
++
++  if ((event->state->committed & WLR_OUTPUT_STATE_ENABLED) && !self->wlr_output->enabled)
++    phoc_output_cancel_rotation (self);
++  if (event->state->committed & WLR_OUTPUT_STATE_TRANSFORM) {
++    rotation_started = start_rotation (self, priv->last_transform,
++                                       self->wlr_output->transform);
++    priv->last_transform = self->wlr_output->transform;
++  }
++  if ((event->state->committed & WLR_OUTPUT_STATE_BUFFER) && event->state->buffer &&
++      self->wlr_output->enabled) {
++    struct wlr_buffer *buffer = wlr_buffer_lock (event->state->buffer);
++    g_clear_pointer (&priv->last_buffer, wlr_buffer_unlock);
++    priv->last_buffer = buffer;
++    if (priv->rotation_texture) {
++      priv->rotation_visual_angle = priv->rotation_render_angle;
++      priv->rotation_velocity = priv->rotation_render_velocity;
++    }
++  }
+ 
+   if (event->state->committed & (WLR_OUTPUT_STATE_MODE |
+                                  WLR_OUTPUT_STATE_SCALE |
+@@ -725,7 +1105,7 @@
+     configure_sent = phoc_layer_shell_arrange (self);
+     /* The arranging of the layer surfaces will kick of a transaction,
+      * dim screen until this finished to avoid flickering */
+-    if (configure_sent &&
++    if (configure_sent && !rotation_started && !priv->rotation_texture &&
+         !priv->modeset_shield &&
+         !phoc_output_shield_is_raised (priv->shield)) {
+       phoc_output_raise_shield (self, FALSE);
+@@ -1041,6 +1421,8 @@
+   self->output_destroy.notify = phoc_output_handle_destroy;
+   wl_signal_add (&self->wlr_output->events.destroy, &self->output_destroy);
+ 
++  priv->rotation_present.notify = rotation_presented;
++  wl_signal_add (&self->wlr_output->events.present, &priv->rotation_present);
+   self->commit.notify = phoc_output_handle_commit;
+   wl_signal_add (&self->wlr_output->events.commit, &self->commit);
+ 
+@@ -1119,6 +1501,7 @@
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+   PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
+ 
++  phoc_output_cancel_rotation (self);
+   self->wlr_output->data = NULL;
+   self->wlr_output = NULL;
+ 
+@@ -1895,6 +2278,8 @@
+     return FALSE;
+   }
+ 
++  if (!priv->rotation_internal_damage)
++    priv->rotation_scene_dirty = TRUE;
+   /* Transform to damage ring buffer local coordinates */
+   phoc_output_transform_damage (self, &clipped);
+   wlr_damage_ring_add (&priv->damage_ring, &clipped);
+@@ -1926,6 +2311,8 @@
+   if (!wlr_box_intersection (&clipped, &clipped, box))
+     return FALSE;
+ 
++  if (!priv->rotation_internal_damage)
++    priv->rotation_scene_dirty = TRUE;
+   /* Transform to damage ring buffer local coordinates */
+   phoc_output_transform_box (self, &clipped);
+   wlr_damage_ring_add_box (&priv->damage_ring, &clipped);
+@@ -2335,6 +2722,7 @@
+   if (priv->shield == NULL)
+     priv->shield = phoc_output_shield_new (self);
+ 
++  phoc_output_cancel_rotation (self);
+   phoc_output_shield_raise (priv->shield, show_spinner);
+ }
+ 
+--- a/src/output.h
++++ b/src/output.h
+@@ -74,6 +74,8 @@
+ };
+ 
+ PhocOutput *phoc_output_new (struct wlr_output *wlr_output, GError **error);
++void phoc_output_render_rotation (PhocOutput *self, PhocRenderContext *ctx);
++void phoc_output_cancel_rotation (PhocOutput *self);
+ /**
+  * PhocSurfaceIterator:
+  * @self: The output
+--- a/src/render.c
++++ b/src/render.c
+@@ -138,8 +138,10 @@
+   wlr_compositor = phoc_server_get_compositor (server);
+   wlr_compositor_set_renderer (wlr_compositor, wlr_renderer);
+ 
+-  wl_list_for_each (output, &desktop->outputs, link)
++  wl_list_for_each (output, &desktop->outputs, link) {
++    phoc_output_cancel_rotation (output);
+     wlr_output_init_render (output->wlr_output, self->wlr_allocator, self->wlr_renderer);
++  }
+ 
+   wlr_allocator_destroy (old_wlr_allocator);
+   wlr_renderer_destroy (old_wlr_renderer);
+--- a/subprojects/wlroots-0.20.x/include/wlr/render/pass.h
++++ b/subprojects/wlroots-0.20.x/include/wlr/render/pass.h
+@@ -97,6 +97,8 @@
+ 	const pixman_region32_t *clip;
+ 	/* Transform applied to the source texture */
+ 	enum wl_output_transform transform;
++	/* Phoc internal: optional GLES2 rotation in radians about the destination center. */
++	float rotation;
+ 	/* Filtering */
+ 	enum wlr_scale_filter_mode filter_mode;
+ 	/* Blend mode */
+--- a/subprojects/wlroots-0.20.x/render/gles2/pass.c
++++ b/subprojects/wlroots-0.20.x/render/gles2/pass.c
+@@ -1,4 +1,5 @@
+ #include <stdlib.h>
++#include <math.h>
+ #include <assert.h>
+ #include <pixman.h>
+ #include <time.h>
+@@ -244,7 +245,21 @@
+ 
+ 	glUniform1i(shader->tex, 0);
+ 	glUniform1f(shader->alpha, alpha);
+-	set_proj_matrix(shader->proj, pass->projection_matrix, &dst_box);
++	if (options->rotation != 0.0f) {
++		float matrix[9];
++		wlr_matrix_identity(matrix);
++		wlr_matrix_translate(matrix, dst_box.x + dst_box.width * 0.5f,
++			dst_box.y + dst_box.height * 0.5f);
++		float c = cosf(options->rotation), s = sinf(options->rotation);
++		float rotation[9] = { c, -s, 0.0f, s, c, 0.0f, 0.0f, 0.0f, 1.0f };
++		wlr_matrix_multiply(matrix, matrix, rotation);
++		wlr_matrix_translate(matrix, -dst_box.width * 0.5f, -dst_box.height * 0.5f);
++		wlr_matrix_scale(matrix, dst_box.width, dst_box.height);
++		wlr_matrix_multiply(matrix, pass->projection_matrix, matrix);
++		glUniformMatrix3fv(shader->proj, 1, GL_FALSE, matrix);
++	} else {
++		set_proj_matrix(shader->proj, pass->projection_matrix, &dst_box);
++	}
+ 	set_tex_matrix(shader->tex_proj, options->transform, &src_fbox);
+ 
+ 	render(&dst_box, options->clip, shader->pos_attrib);
+--- a/meson.build
++++ b/meson.build
+@@ -1,7 +1,7 @@
+ project(
+   'phoc',
+   'c',
+-  version: '0.59.0',
++  version: '0.59.0+cezanne-rotation4',
+   license: 'GPLv3+',
+   meson_version: '>= 0.63.0',
+   default_options: ['warning_level=1', 'buildtype=debugoptimized', 'c_std=gnu11'],
