@@ -49,3 +49,7 @@
 ## 工具使用教程（中文）
 
 [阅读 NetHunter Pro 工具使用教程](guides/nethunter-pro-tools-guide.zh-CN.md)。16 章、900 多行，重点为 Hijacker、NetHunter 工具箱，以及 Nmap、tcpdump、Wireshark/TShark、curl、OpenSSL、文件检查和日志分析。练习使用本机服务与离线样本，并给出结果解释和排错步骤。
+
+## 小米 8 Pro 实机案例
+
+[阅读 equuleus 安装、驱动与验收案例](cases/xiaomi-equuleus-20261214/README.zh-CN.md)。包含电量、声音、相机、传感器、旋转校准、NFC、蓝牙、中文桌面及重启记录，指纹和未通过项目如实保留。

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+for proc in /sys/class/remoteproc/*; do
+  [ -f "$proc/name" ] || continue
+  [ "$(cat "$proc/name")" = remoteproc-slpi ] || continue
+  if [ "$(cat "$proc/state")" = offline ]; then
+    printf 'start\n' > "$proc/state"
+  fi
+  while [ ! -c /dev/fastrpc-sdsp ]; do
+    [ "$(cat "$proc/state")" = running ] || exit 1
+    sleep 0.1
+  done
+  exit 0
+done
+exit 1

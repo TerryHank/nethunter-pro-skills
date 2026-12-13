@@ -1,0 +1,3 @@
+capture 0 bytes 45722880 single frame 15240960 progress
+byte variation 103
+distinct frame count 3

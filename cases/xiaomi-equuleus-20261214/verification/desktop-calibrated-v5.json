@@ -1,0 +1,38 @@
+{
+  "scope": "Local read-only diagnostics; no waking, unlocking or reconfiguration.",
+  "system": "Linux",
+  "architecture": "aarch64",
+  "kernel": "5.12.15-postmarketos-qcom-sdm845",
+  "device_connected_or_modified": false,
+  "distribution": {
+    "PRETTY_NAME": "Kali GNU/Linux Rolling",
+    "VERSION_ID": "2026.3",
+    "ID": "kali"
+  },
+  "packages": [
+    "libegl-mesa0 26.1.6-1",
+    "phoc 0.57.0-1",
+    "phosh 0.57.0-1",
+    "python3-gi 3.57.1-1+b1"
+  ],
+  "desktop": {
+    "status": "observed",
+    "monitors": [
+      {
+        "mode": {
+          "width": 1080,
+          "height": 2248,
+          "refresh_hz": 60.0
+        }
+      }
+    ],
+    "logical": [
+      {
+        "scale": 3.0,
+        "transform": 0,
+        "primary": true
+      }
+    ],
+    "note": "A disabled output or unsupported interface is not a display failure."
+  }
+}

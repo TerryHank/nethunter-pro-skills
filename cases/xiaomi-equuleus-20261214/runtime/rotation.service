@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply SDSP rotation on the Mi 8 Pro built-in screen
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+ExecStart=/usr/local/libexec/equuleus/rotation
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

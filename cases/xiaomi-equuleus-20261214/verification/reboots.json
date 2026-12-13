@@ -1,0 +1,50 @@
+[
+  {
+    "label": "installed-1",
+    "requested": 0.35,
+    "usb_down": 3.45,
+    "usb_serial": 25.1,
+    "usb_address": 55.29,
+    "new_boot": true,
+    "pinned_ssh": 56.57,
+    "current_boot_image": true,
+    "shutdown_seconds": 3.476,
+    "checked": 57.36
+  },
+  {
+    "label": "installed-2",
+    "requested": 0.3,
+    "usb_down": 16.96,
+    "usb_serial": 38.5,
+    "usb_address": 69.59,
+    "new_boot": true,
+    "pinned_ssh": 70.89,
+    "current_boot_image": true,
+    "shutdown_seconds": 16.735,
+    "checked": 71.75
+  },
+  {
+    "label": "installed-3",
+    "requested": 0.39,
+    "usb_down": 17.07,
+    "usb_serial": 38.59,
+    "usb_address": 71.82,
+    "new_boot": true,
+    "pinned_ssh": 73.15,
+    "current_boot_image": true,
+    "shutdown_seconds": 17.036,
+    "checked": 73.96
+  },
+  {
+    "label": "peripheral-1",
+    "requested": 0.35,
+    "usb_down": 22.08,
+    "usb_serial": 38.82,
+    "usb_address": 71.1,
+    "new_boot": true,
+    "pinned_ssh": 72.34,
+    "current_boot_image": true,
+    "shutdown_seconds": 22.425,
+    "checked": 73.48
+  }
+]

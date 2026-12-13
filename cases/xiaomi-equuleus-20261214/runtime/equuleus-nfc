@@ -1,0 +1,79 @@
+#!/usr/bin/python3
+"""Phosh NFC control for the local neard adapter. Does not store tag contents."""
+import gi
+gi.require_version("Gtk","4.0")
+gi.require_version("Adw","1")
+from gi.repository import Adw,Gio,GLib,Gtk
+app=Adw.Application(application_id="local.equuleus.Nfc")
+bus=Gio.bus_get_sync(Gio.BusType.SYSTEM,None)
+interface='org.neard.Adapter'
+def request(api,method,args=None):
+    return bus.call_sync('org.neard','/org/neard/nfc0',api,method,args,None,Gio.DBusCallFlags.NONE,6500,None).unpack()
+def status():
+    return request('org.freedesktop.DBus.Properties','GetAll',GLib.Variant('(s)',(interface,)))[0]
+def power(state):
+    request('org.freedesktop.DBus.Properties','Set',GLib.Variant('(ssv)',(interface,'Powered',GLib.Variant('b',state))))
+def end_poll():
+    if status().get('Polling'):
+        request(interface,'StopPollLoop')
+def activate(app):
+    if app.get_active_window():
+        app.get_active_window().present()
+        return
+    win=Adw.ApplicationWindow(application=app,title="NFC",default_width=340,default_height=540)
+    box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=14)
+    box.append(Adw.HeaderBar())
+    page=Adw.StatusPage(title="NFC",icon_name="network-wireless-signal-excellent-symbolic")
+    page.set_vexpand(True)
+    box.append(page)
+    actions=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=8,margin_start=22,margin_end=22,margin_bottom=24)
+    main=Gtk.Button()
+    main.add_css_class("suggested-action")
+    other=Gtk.Button(label="关闭 NFC")
+    for button in (main,other):
+        button.add_css_class("pill")
+        actions.append(button)
+    box.append(actions)
+    def refresh():
+        try:
+            s=status()
+            scanning=s.get('Polling',False)
+            main.set_label('停止检测' if scanning else '开始检测标签')
+            other.set_sensitive(s['Powered'])
+            page.set_description('请把 NFC 标签贴近手机背面' if scanning else '检测已停止' if s['Powered'] else 'NFC 已关闭')
+        except GLib.Error:
+            page.set_description('未连接到 NFC 控制器')
+            main.set_label('重新检测')
+        return True
+    def on_action(which):
+        try:
+            s=status()
+            if which is other:
+                end_poll()
+                power(False)
+            elif s.get('Polling'):
+                end_poll()
+            else:
+                if not s['Powered']:power(True)
+                request(interface,'StartPollLoop',GLib.Variant('(s)',('Initiator',)))
+            refresh()
+        except GLib.Error:
+            page.set_description("操作未完成，请重试")
+    def changed(bus,sender,path,iface,signal,params,data):
+        if '/tag' in params.unpack()[0]:
+            print('NFC tag detected',flush=True)
+            page.set_description("已检测到 NFC 标签")
+            main.set_label('再次检测')
+    bus.signal_subscribe("org.neard","org.freedesktop.DBus.ObjectManager","InterfacesAdded",None,None,Gio.DBusSignalFlags.NONE,changed,None)
+    main.connect("clicked",on_action)
+    other.connect("clicked",on_action)
+    def on_close(*args):
+        try:end_poll()
+        except GLib.Error:pass
+        return False
+    win.connect('close-request',on_close)
+    win.set_content(box)
+    refresh()
+    win.present()
+app.connect("activate",activate)
+app.run(None)

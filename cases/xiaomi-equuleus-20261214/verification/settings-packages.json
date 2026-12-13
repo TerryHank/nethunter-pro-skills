@@ -1,0 +1,386 @@
+[
+  {
+    "Package": "libsane-common",
+    "Version": "1.4.0-1",
+    "Architecture": "all",
+    "Size": "1324000",
+    "SHA256": "92dca3707c9adda3b174afc0fee74d76431ed0c4f082504c1118db5a59310076",
+    "Filename": "pool/main/s/sane-backends/libsane-common_1.4.0-1_all.deb"
+  },
+  {
+    "Package": "libaccountsservice0",
+    "Version": "23.13.9-8+b2",
+    "Architecture": "arm64",
+    "Size": "49736",
+    "SHA256": "553765a49d9fcc656c5f9ca4d8a379e13c7403f77ac6d5ecbc06597b604ab598",
+    "Filename": "pool/main/a/accountsservice/libaccountsservice0_23.13.9-8+b2_arm64.deb"
+  },
+  {
+    "Package": "accountsservice",
+    "Version": "23.13.9-8+b2",
+    "Architecture": "arm64",
+    "Size": "83400",
+    "SHA256": "781d8d6321989cb8a56a1a7f883f0eb9ec8b1465debf5a0ed03f97581da1118c",
+    "Filename": "pool/main/a/accountsservice/accountsservice_23.13.9-8+b2_arm64.deb"
+  },
+  {
+    "Package": "acl",
+    "Version": "2.4.0-1",
+    "Architecture": "arm64",
+    "Size": "65940",
+    "SHA256": "033f81a523c3a8c5bfd2e3c61be76e5e6cb9b033c2d70859c80f3ac07ef43c67",
+    "Filename": "pool/main/a/acl/acl_2.4.0-1_arm64.deb"
+  },
+  {
+    "Package": "colord-data",
+    "Version": "1.4.8-3",
+    "Architecture": "all",
+    "Size": "1284404",
+    "SHA256": "6c5bfe4fd01ac21f5a8d035015a782a0973b85947ff220ae7cb4a3f5c523765c",
+    "Filename": "pool/main/c/colord/colord-data_1.4.8-3_all.deb"
+  },
+  {
+    "Package": "libgusb2a",
+    "Version": "0.4.9-8",
+    "Architecture": "arm64",
+    "Size": "33912",
+    "SHA256": "7ee9d01f621f8cbc605711e9f0a633517cd8337d1ef08d648a0c18ba2102103b",
+    "Filename": "pool/main/libg/libgusb/libgusb2a_0.4.9-8_arm64.deb"
+  },
+  {
+    "Package": "libcolorhug2",
+    "Version": "1.4.8-3",
+    "Architecture": "arm64",
+    "Size": "37964",
+    "SHA256": "0d7dc079579bf89d48e623186c77f826c0d988ec7c39724fa7e2e98a44bc30d2",
+    "Filename": "pool/main/c/colord/libcolorhug2_1.4.8-3_arm64.deb"
+  },
+  {
+    "Package": "libieee1284-3t64",
+    "Version": "0.2.11-15",
+    "Architecture": "arm64",
+    "Size": "26948",
+    "SHA256": "30cc6601bdc9fd027cd9260893270d71783549f5d9c227e9b59d104cc10384d5",
+    "Filename": "pool/main/libi/libieee1284/libieee1284-3t64_0.2.11-15_arm64.deb"
+  },
+  {
+    "Package": "libgpgme45",
+    "Version": "2.2.0-2",
+    "Architecture": "arm64",
+    "Size": "335304",
+    "SHA256": "6bba14a9a4c9392535ba6f37f5799334a607499d65cf0d59567b39d0168a39da",
+    "Filename": "pool/main/g/gpgme1.0/libgpgme45_2.2.0-2_arm64.deb"
+  },
+  {
+    "Package": "libgpgmepp7",
+    "Version": "2.2.0-2",
+    "Architecture": "arm64",
+    "Size": "157060",
+    "SHA256": "72c7b709b709aca98a92e8b0d64155df46e04564751cc78e73a63b83344aa970",
+    "Filename": "pool/main/g/gpgmepp/libgpgmepp7_2.2.0-2_arm64.deb"
+  },
+  {
+    "Package": "libpoppler162",
+    "Version": "26.07.0-2",
+    "Architecture": "arm64",
+    "Size": "2064060",
+    "SHA256": "eedd46d637e9d0ba7e1c5f8521e02463f47de7f320c3e4708607ba2005138da5",
+    "Filename": "pool/main/p/poppler/libpoppler162_26.07.0-2_arm64.deb"
+  },
+  {
+    "Package": "libpoppler-glib8t64",
+    "Version": "26.07.0-2",
+    "Architecture": "arm64",
+    "Size": "148228",
+    "SHA256": "c1d6901c5a672dc052c76be9dc144bf9a9e2b29edeaf8558c0fcb1724f9d90d9",
+    "Filename": "pool/main/p/poppler/libpoppler-glib8t64_26.07.0-2_arm64.deb"
+  },
+  {
+    "Package": "libsnmp-base",
+    "Version": "5.9.5.2+dfsg-3",
+    "Architecture": "all",
+    "Size": "1805220",
+    "SHA256": "38834ce2e0fc35d572f803a787381fc695f8f374a97561cc971b7db4be89196d",
+    "Filename": "pool/main/n/net-snmp/libsnmp-base_5.9.5.2+dfsg-3_all.deb"
+  },
+  {
+    "Package": "libsnmp45",
+    "Version": "5.9.5.2+dfsg-3",
+    "Architecture": "arm64",
+    "Size": "2503652",
+    "SHA256": "274c8c8c7cee3f1c3db7c4dd78733f497711244db0fcae558a17b730f493fcc2",
+    "Filename": "pool/main/n/net-snmp/libsnmp45_5.9.5.2+dfsg-3_arm64.deb"
+  },
+  {
+    "Package": "libsane1",
+    "Version": "1.4.0-1+b1",
+    "Architecture": "arm64",
+    "Size": "2359180",
+    "SHA256": "27e90907df6562e6d01eef002894306880e2e0eebcfccfda75351d98f6b14a9b",
+    "Filename": "pool/main/s/sane-backends/libsane1_1.4.0-1+b1_arm64.deb"
+  },
+  {
+    "Package": "colord",
+    "Version": "1.4.8-3",
+    "Architecture": "arm64",
+    "Size": "197396",
+    "SHA256": "75fae7a1ebb6f1c31e0f88a2f5aa2aeddc701f6b655d72589b65e9e41040ad01",
+    "Filename": "pool/main/c/colord/colord_1.4.8-3_arm64.deb"
+  },
+  {
+    "Package": "gnome-control-center-data",
+    "Version": "1:51.0-1",
+    "Architecture": "all",
+    "Size": "3903012",
+    "SHA256": "d840391b243ce233df819e56e193c3eb02defb7956df74a82bc60309cf6481b7",
+    "Filename": "pool/main/g/gnome-control-center/gnome-control-center-data_51.0-1_all.deb"
+  },
+  {
+    "Package": "gnome-desktop3-data",
+    "Version": "51.0-1",
+    "Architecture": "all",
+    "Size": "442944",
+    "SHA256": "579bba7920e6ee111769e81ce22ddbc87558f492b432eedaa2c1889373886ebe",
+    "Filename": "pool/main/g/gnome-desktop/gnome-desktop3-data_51.0-1_all.deb"
+  },
+  {
+    "Package": "libheif-plugin-aomenc",
+    "Version": "1.23.4-1+b1",
+    "Architecture": "arm64",
+    "Size": "27028",
+    "SHA256": "ce854e89baad30a17800600e7e4d007113afca876a8cdbf6a8c90762b7a8dc02",
+    "Filename": "pool/main/libh/libheif/libheif-plugin-aomenc_1.23.4-1+b1_arm64.deb"
+  },
+  {
+    "Package": "libheif-plugin-x265",
+    "Version": "1.23.4-1+b1",
+    "Architecture": "arm64",
+    "Size": "24396",
+    "SHA256": "a2c392fcb75f7c885722b6d0f1479adc8cd8933117df4ce60129957ff7d7ad2f",
+    "Filename": "pool/main/libh/libheif/libheif-plugin-x265_1.23.4-1+b1_arm64.deb"
+  },
+  {
+    "Package": "libheif-plugin-dav1d",
+    "Version": "1.23.4-1+b1",
+    "Architecture": "arm64",
+    "Size": "19704",
+    "SHA256": "5cf4667095858c1c1fcc0ee309a92042428bfcd1729f9bdfd61761606ea47826",
+    "Filename": "pool/main/libh/libheif/libheif-plugin-dav1d_1.23.4-1+b1_arm64.deb"
+  },
+  {
+    "Package": "libheif1",
+    "Version": "1.23.4-1+b1",
+    "Architecture": "arm64",
+    "Size": "674356",
+    "SHA256": "2e2be8d8bc80f0077a821f0bd6360dba2710927bd6d7f641871749a28ae448fb",
+    "Filename": "pool/main/libh/libheif/libheif1_1.23.4-1+b1_arm64.deb"
+  },
+  {
+    "Package": "libheif-plugin-libde265",
+    "Version": "1.23.4-1+b1",
+    "Architecture": "arm64",
+    "Size": "17936",
+    "SHA256": "c5be8efa99ecb7bda51f18754f8c8d92a991d934a7161529b369d811528cc732",
+    "Filename": "pool/main/libh/libheif/libheif-plugin-libde265_1.23.4-1+b1_arm64.deb"
+  },
+  {
+    "Package": "libsharpyuv0",
+    "Version": "1.6.0-0.1",
+    "Architecture": "arm64",
+    "Size": "114708",
+    "SHA256": "fc6a3223eeaedaf5697087e0097b8f1b83268bd830be76916b99d56ef9d33ae7",
+    "Filename": "pool/main/libw/libwebp/libsharpyuv0_1.6.0-0.1_arm64.deb"
+  },
+  {
+    "Package": "heif-gdk-pixbuf",
+    "Version": "1.23.4-1+b1",
+    "Architecture": "arm64",
+    "Size": "11720",
+    "SHA256": "a3affcf22b2bb47d1ee0b6fba7b109cddc40102519afbb8ea65772c405c8638a",
+    "Filename": "pool/main/libh/libheif/heif-gdk-pixbuf_1.23.4-1+b1_arm64.deb"
+  },
+  {
+    "Package": "heif-thumbnailer",
+    "Version": "1.23.4-1+b1",
+    "Architecture": "arm64",
+    "Size": "20460",
+    "SHA256": "76d6580c5798299c70107cd1966af72772534c7cb10dcc35f303e15ac00e7a97",
+    "Filename": "pool/main/libh/libheif/heif-thumbnailer_1.23.4-1+b1_arm64.deb"
+  },
+  {
+    "Package": "libjxl-gdk-pixbuf",
+    "Version": "0.11.2-5.1",
+    "Architecture": "arm64",
+    "Size": "20020",
+    "SHA256": "d41d5c330fbe1fd09d7ca4ab6d08b56c24f1658a1f1da2239352f8226019ce10",
+    "Filename": "pool/main/j/jpeg-xl/libjxl-gdk-pixbuf_0.11.2-5.1_arm64.deb"
+  },
+  {
+    "Package": "tecla",
+    "Version": "51.0-1",
+    "Architecture": "arm64",
+    "Size": "39332",
+    "SHA256": "ac107f86f8ebc0998389c4a1131eb8b53f68585843f4ca301f5c3bd53e625de1",
+    "Filename": "pool/main/t/tecla/tecla_51.0-1_arm64.deb"
+  },
+  {
+    "Package": "libwebp7",
+    "Version": "1.6.0-0.1",
+    "Architecture": "arm64",
+    "Size": "279828",
+    "SHA256": "9fa4573c997f31a9551d8424609a1c500b29087738ac388378490c85b739186a",
+    "Filename": "pool/main/libw/libwebp/libwebp7_1.6.0-0.1_arm64.deb"
+  },
+  {
+    "Package": "libwebpdemux2",
+    "Version": "1.6.0-0.1",
+    "Architecture": "arm64",
+    "Size": "113480",
+    "SHA256": "fd315ecc6771d3d94eb00775b5ec6cdd70a14aecda4896ccf531de6c3bd3f37f",
+    "Filename": "pool/main/libw/libwebp/libwebpdemux2_1.6.0-0.1_arm64.deb"
+  },
+  {
+    "Package": "libwebpmux3",
+    "Version": "1.6.0-0.1",
+    "Architecture": "arm64",
+    "Size": "124852",
+    "SHA256": "18f02cd5fd02f19f946e85aff8478a709dd1c994c6b8d2676046e34f0430d226",
+    "Filename": "pool/main/libw/libwebp/libwebpmux3_1.6.0-0.1_arm64.deb"
+  },
+  {
+    "Package": "webp-pixbuf-loader",
+    "Version": "0.2.7-3",
+    "Architecture": "arm64",
+    "Size": "10372",
+    "SHA256": "7f479f266924fb8dd00cdd8a0b642d48d6d0d9c52fcd49129279406d11efd070",
+    "Filename": "pool/main/w/webp-pixbuf-loader/webp-pixbuf-loader_0.2.7-3_arm64.deb"
+  },
+  {
+    "Package": "libcolord-gtk4-1t64",
+    "Version": "0.3.1-2+b1",
+    "Architecture": "arm64",
+    "Size": "15896",
+    "SHA256": "c78b95b5c1f2380284385ecb28875bdaf7586eb1a35967d43f23c1384c3fd042",
+    "Filename": "pool/main/c/colord-gtk/libcolord-gtk4-1t64_0.3.1-2+b1_arm64.deb"
+  },
+  {
+    "Package": "libgnome-desktop-4-2t64",
+    "Version": "51.0-1",
+    "Architecture": "arm64",
+    "Size": "78956",
+    "SHA256": "808ed297727e430fcf8d66cdd7692f59fae032ed7cdaec5c4b4a04e6ded17af5",
+    "Filename": "pool/main/g/gnome-desktop/libgnome-desktop-4-2t64_51.0-1_arm64.deb"
+  },
+  {
+    "Package": "libgnome-bg-4-2t64",
+    "Version": "51.0-1",
+    "Architecture": "arm64",
+    "Size": "58264",
+    "SHA256": "9b0a0844d80ed2b0d55fd91e7ff01d4e84917bac4673771e7ed19753c4dc12b7",
+    "Filename": "pool/main/g/gnome-desktop/libgnome-bg-4-2t64_51.0-1_arm64.deb"
+  },
+  {
+    "Package": "libgnome-bluetooth-ui-3.0-13",
+    "Version": "47.2-1",
+    "Architecture": "arm64",
+    "Size": "58192",
+    "SHA256": "792020972e6f192bde65a73a6e2ca20cd63326922808790fd2ccc932db435f04",
+    "Filename": "pool/main/g/gnome-bluetooth/libgnome-bluetooth-ui-3.0-13_47.2-1_arm64.deb"
+  },
+  {
+    "Package": "libgnome-qr-4-0",
+    "Version": "51.0-1",
+    "Architecture": "arm64",
+    "Size": "52544",
+    "SHA256": "7500bab371974372127a78f3b584f68f0be80764cb9a5302188288928eb68acf",
+    "Filename": "pool/main/g/gnome-desktop/libgnome-qr-4-0_51.0-1_arm64.deb"
+  },
+  {
+    "Package": "libgnome-qr-gtk-4-0",
+    "Version": "51.0-1",
+    "Architecture": "arm64",
+    "Size": "45072",
+    "SHA256": "b7c7874cdd58f21f668bce47f2897905c41506154e2f00379e4f3008b05525e6",
+    "Filename": "pool/main/g/gnome-desktop/libgnome-qr-gtk-4-0_51.0-1_arm64.deb"
+  },
+  {
+    "Package": "libmalcontent-0-0",
+    "Version": "0.13.1-5",
+    "Architecture": "arm64",
+    "Size": "21736",
+    "SHA256": "4a8bbf075538aa31e94302eb93b4857daab66977c94676812750d9745dd99158",
+    "Filename": "pool/main/m/malcontent/libmalcontent-0-0_0.13.1-5_arm64.deb"
+  },
+  {
+    "Package": "libnma-gtk4-0",
+    "Version": "1.10.6-8",
+    "Architecture": "arm64",
+    "Size": "80248",
+    "SHA256": "66a4108f05369db79b7b2523625ace738bff3c4def1b363ff916ed7eb19c8267",
+    "Filename": "pool/main/libn/libnma/libnma-gtk4-0_1.10.6-8_arm64.deb"
+  },
+  {
+    "Package": "libpwquality-common",
+    "Version": "1.4.5-5",
+    "Architecture": "all",
+    "Size": "51856",
+    "SHA256": "fd4faa77458c41c98507c94762e8a4fd663d8caf7d05865aba3f653c32d25d76",
+    "Filename": "pool/main/libp/libpwquality/libpwquality-common_1.4.5-5_all.deb"
+  },
+  {
+    "Package": "libcrack2",
+    "Version": "2.9.6-5.3+b1",
+    "Architecture": "arm64",
+    "Size": "43196",
+    "SHA256": "cbef587fef5e8bcb52e3132926f1eeef09fe7e2484be40d58984722b1b40ca61",
+    "Filename": "pool/main/c/cracklib2/libcrack2_2.9.6-5.3+b1_arm64.deb"
+  },
+  {
+    "Package": "libpwquality1",
+    "Version": "1.4.5-5+b3",
+    "Architecture": "arm64",
+    "Size": "12592",
+    "SHA256": "e73658a5f325f36a50959e2d6a6ea8f93fae919ce5c4b2dd10846199cc6151fd",
+    "Filename": "pool/main/libp/libpwquality/libpwquality1_1.4.5-5+b3_arm64.deb"
+  },
+  {
+    "Package": "gnome-control-center",
+    "Version": "1:51.0-1",
+    "Architecture": "arm64",
+    "Size": "1855308",
+    "SHA256": "c65f62e7ca2f371cbb4dab6dee79bedacd4aa9bb8e7a13f5cfc91e96a0d38e54",
+    "Filename": "pool/main/g/gnome-control-center/gnome-control-center_51.0-1_arm64.deb"
+  },
+  {
+    "Package": "libgnome-desktop-3-21",
+    "Version": "51.0-1",
+    "Architecture": "arm64",
+    "Size": "66408",
+    "SHA256": "996371bf23b0a122cb6070f6dbb0c215e0274c565cffc11f8120a546bafe21ee",
+    "Filename": "pool/main/g/gnome-desktop/libgnome-desktop-3-21_51.0-1_arm64.deb"
+  },
+  {
+    "Package": "libpms-1.0-common",
+    "Version": "0.58.0-1",
+    "Architecture": "arm64",
+    "Size": "153268",
+    "SHA256": "bfc2e03dff82ccd0ddbc5968c4a1f316ff7d1ac00bc36f6e7636961bd9ea415e",
+    "Filename": "pool/main/p/phosh-mobile-settings/libpms-1.0-common_0.58.0-1_arm64.deb"
+  },
+  {
+    "Package": "libpms-1.0-0",
+    "Version": "0.58.0-1",
+    "Architecture": "arm64",
+    "Size": "45428",
+    "SHA256": "6a8c616f80e86ca89af405a0f4bf449810fdbfdb8c26c59b1b39c47b0766a61f",
+    "Filename": "pool/main/p/phosh-mobile-settings/libpms-1.0-0_0.58.0-1_arm64.deb"
+  },
+  {
+    "Package": "phosh-mobile-settings",
+    "Version": "0.58.0-1",
+    "Architecture": "arm64",
+    "Size": "217972",
+    "SHA256": "d24f400c62adaeb1390b454593747c0326746ed3adc84c09b6971dcbc75f6d71",
+    "Filename": "pool/main/p/phosh-mobile-settings/phosh-mobile-settings_0.58.0-1_arm64.deb"
+  }
+]

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=NFC
+Name[zh_CN]=NFC 标签
+Comment=Detect a nearby NFC tag
+Exec=/usr/local/bin/equuleus-nfc
+Icon=network-wireless-signal-excellent-symbolic
+Categories=Utility;
+Terminal=false
+X-Purism-FormFactor=Workstation;Mobile;

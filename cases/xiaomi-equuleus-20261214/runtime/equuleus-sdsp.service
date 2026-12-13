@@ -1,0 +1,16 @@
+[Unit]
+Description=Mi 8 Pro sensor processor and local factory sensor registry
+Wants=equuleus-firmware.service pd-mapper.service tqftpserv.service
+After=equuleus-firmware.service pd-mapper.service tqftpserv.service
+Before=iio-sensor-proxy.service
+ConditionPathExists=/sys/firmware/devicetree/base/remoteproc-slpi/glink-edge/fastrpc/memory-region
+
+[Service]
+Type=exec
+ExecStartPre=/usr/local/libexec/equuleus/sensor-start
+ExecStart=/usr/local/libexec/equuleus/hexagonrpcd -s -d sdsp -f /dev/fastrpc-sdsp -R /usr/local/share/equuleus-pro/ssc
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

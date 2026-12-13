@@ -1,0 +1,8 @@
+{
+  "full_phone_boot_and_rootfs_images": "Not published. Images contain locally assigned SSH keys, factory firmware and board-dependent boot support.",
+  "factory_partitions_firmware_calibration_sensor_registry": "Remain on the handset or in private case storage. Only open-source extraction methods are provided.",
+  "accounts_keys_pin_password_and_wifi_bluetooth_profiles": "Not collected into this release.",
+  "camera_images_recordings_tag_contents_and_biometric_samples": "Not saved by the tests or published.",
+  "raw_boot_journals_usb_serial_and_network_names": "Only selected numerical test results and reviewed screenshots are provided.",
+  "private_kernel_source_unknown": "The original running kernel source is not fully established. This release provides corresponding modified module sources with the cited public base."
+}

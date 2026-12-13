@@ -1,0 +1,56 @@
+#!/bin/sh
+set -eu
+g=/sys/kernel/config/usb_gadget/equuleus_pro
+case "${1:-start}" in
+  stop)
+    [ ! -f "$g/UDC" ] || printf '\n' > "$g/UDC"
+    exit 0
+    ;;
+  start) ;;
+  *) exit 2 ;;
+esac
+if [ -r /sys/module/g_serial/parameters/enable ]; then
+  case "$(cat /sys/module/g_serial/parameters/enable)" in
+    Y|1) printf '0\n' > /sys/module/g_serial/parameters/enable ;;
+  esac
+fi
+if ! mountpoint -q /sys/kernel/config; then
+  mount -t configfs configfs /sys/kernel/config
+fi
+mkdir -p "$g/strings/0x409" "$g/configs/c.1/strings/0x409"
+if [ -s "$g/UDC" ] && [ -n "$(cat "$g/UDC")" ]; then exit 0; fi
+printf '0x1d6b\n' > "$g/idVendor"
+printf '0x0104\n' > "$g/idProduct"
+printf '0x0200\n' > "$g/bcdUSB"
+printf '0x0100\n' > "$g/bcdDevice"
+printf '0xef\n' > "$g/bDeviceClass"
+printf '0x02\n' > "$g/bDeviceSubClass"
+printf '0x01\n' > "$g/bDeviceProtocol"
+printf 'Kali Linux\n' > "$g/strings/0x409/manufacturer"
+printf 'NetHunter Pro Mi 8 Pro\n' > "$g/strings/0x409/product"
+sha256sum /etc/machine-id | cut -c1-16 > "$g/strings/0x409/serialnumber"
+printf 'USB network and serial console\n' > "$g/configs/c.1/strings/0x409/configuration"
+mkdir -p "$g/functions/rndis.usb0" "$g/functions/acm.usb0"
+# Linux 5.12 exposes ifname for reading. The first network function gets usb0.
+printf 'RNDIS\n' > "$g/functions/rndis.usb0/os_desc/interface.rndis/compatible_id"
+printf '5162001\n' > "$g/functions/rndis.usb0/os_desc/interface.rndis/sub_compatible_id"
+printf '1\n' > "$g/os_desc/use"
+printf '0xcd\n' > "$g/os_desc/b_vendor_code"
+printf 'MSFT100\n' > "$g/os_desc/qw_sign"
+[ -L "$g/configs/c.1/rndis.usb0" ] || ln -s "$g/functions/rndis.usb0" "$g/configs/c.1/rndis.usb0"
+[ -L "$g/configs/c.1/acm.usb0" ] || ln -s "$g/functions/acm.usb0" "$g/configs/c.1/acm.usb0"
+[ -L "$g/os_desc/c.1" ] || ln -s "$g/configs/c.1" "$g/os_desc/c.1"
+controller=
+for u in /sys/class/udc/*; do
+  [ -e "$u" ] || continue
+  controller=${u##*/}
+  break
+done
+[ -n "$controller" ]
+printf '%s\n' "$controller" > "$g/UDC"
+netdev=$(cat "$g/functions/rndis.usb0/ifname")
+if [ "$netdev" != usb0 ] && [ ! -e /sys/class/net/usb0 ]; then
+  ip link set dev "$netdev" name usb0
+fi
+ip link set usb0 up
+ip address replace 192.168.77.1/24 dev usb0

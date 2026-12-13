@@ -1,0 +1,5 @@
+["projection", ["normal", "vertical", [[3.0, 0]]]]
+["projection", ["left-up", "vertical", [[3.0, 1]]]]
+["projection", ["normal", "vertical", [[3.0, 0]]]]
+["restored", ["undefined", "face-up", [[3.0, 0]]]]
+PASSED projected normal landscape normal, scale remains 3

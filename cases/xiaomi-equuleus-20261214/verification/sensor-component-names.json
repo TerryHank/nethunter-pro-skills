@@ -1,0 +1,1 @@
+{"proximity": {"name": "vl53l0_tof", "vendor": "ST micro"}, "light": {"name": "tsl2584", "vendor": "ams AG"}, "accelerometer": {"name": "ICM20690", "vendor": "qualcomm"}}

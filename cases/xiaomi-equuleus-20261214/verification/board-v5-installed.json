@@ -1,0 +1,10 @@
+{
+  "image": "equuleus-board-v5.img",
+  "sha256": "70a8d4807c4182de10a0b268005669dbf4a5dcca750ee03a48318a6da97951d1",
+  "dtb": "a3121066d9f6507c3840e27246f942007d09060b97fa5f799f7fa600cf25b9f1",
+  "bytes": 32542720,
+  "kernel_code_unchanged": true,
+  "ramdisk_change": "equuleus camera, haptics, SDSP",
+  "boot_readback": "70a8d4807c4182de10a0b268005669dbf4a5dcca750ee03a48318a6da97951d1",
+  "boot_files_updated": true
+}

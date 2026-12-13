@@ -1,0 +1,19 @@
+{
+  "play_exit": 0,
+  "capture_exit": 1,
+  "sample_count": 133120,
+  "peak": 4409,
+  "850": {
+    "baseline": 64.81,
+    "peak": 2205.36,
+    "at_s": 1.0,
+    "tone_windows": 6
+  },
+  "1350": {
+    "baseline": 107.48,
+    "peak": 3008.18,
+    "at_s": 1.8,
+    "tone_windows": 5
+  },
+  "capture_error": ""
+}

@@ -1,0 +1,88 @@
+#!/usr/bin/python3
+"""Follow the real SDSP orientation when the shell has not applied it yet."""
+from gi.repository import Gio,GLib
+import signal
+session=Gio.bus_get_sync(Gio.BusType.SESSION,None)
+system=Gio.bus_get_sync(Gio.BusType.SYSTEM,None)
+sensor='net.hadess.SensorProxy'
+sp='/net/hadess/SensorProxy'
+display='org.gnome.Mutter.DisplayConfig'
+dp='/org/gnome/Mutter/DisplayConfig'
+flags=Gio.DBusCallFlags.NO_AUTO_START
+lock=Gio.Settings.new('org.gnome.settings-daemon.peripherals.touchscreen')
+mapping={'normal':0,'left-up':1,'bottom-up':2,'right-up':3}
+loop=GLib.MainLoop()
+pending=0
+claimed=False
+
+def call(bus,name,path,method,args=None,interface=None):
+    return bus.call_sync(name,path,interface or name,method,args,None,flags,3000,None).unpack()
+
+def get(bus,name,path,key):
+    return call(bus,name,path,'Get',GLib.Variant('(ss)',(name,key)),'org.freedesktop.DBus.Properties')[0]
+
+def rotate():
+    global pending
+    pending=0
+    try:
+        if not claimed or lock.get_boolean('orientation-lock'):return False
+        orient=get(system,sensor,sp,'AccelerometerOrientation')
+        if orient not in mapping or get(session,display,dp,'PowerSaveMode')!=0:return False
+        if call(session,'org.gnome.ScreenSaver','/org/gnome/ScreenSaver','GetActive')[0]:return False
+        serial,monitors,logical,_=call(session,display,dp,'GetCurrentState')
+        if len(logical)!=1 or len(logical[0][5])!=1:return False
+        x,y,scale,current,primary,outputs,_=logical[0]
+        connector=outputs[0][0]
+        target=mapping[orient]
+        if current==target or not connector.startswith('DSI-'):return False
+        mode=next((m[0] for spec,modes,_ in monitors if spec[0]==connector
+                   for m in modes if m[6].get('is-current')),None)
+        if not mode:return False
+        layout=[(x,y,scale,target,primary,[(connector,mode,{})])]
+        call(session,display,dp,'ApplyMonitorsConfig',
+             GLib.Variant('(uua(iiduba(ssa{sv}))a{sv})',(serial,2,layout,{})))
+        print('Applied',orient,'transform',target,'scale',scale,flush=True)
+    except GLib.Error as e:
+        print('Orientation update:',e.message[:160],flush=True)
+    return False
+
+def schedule(*args):
+    global pending
+    if pending:GLib.source_remove(pending)
+    pending=GLib.timeout_add(320,rotate)
+
+def claim(*args):
+    global claimed
+    try:
+        want=(not lock.get_boolean('orientation-lock') and get(session,display,dp,'PowerSaveMode')==0)
+        if want!=claimed:
+            call(system,sensor,sp,'ClaimAccelerometer' if want else 'ReleaseAccelerometer')
+            claimed=want
+        if want:schedule()
+    except GLib.Error:
+        claimed=False
+    return False
+
+def changed(c,sender,path,interface,signal,params,*unused):
+    global claimed
+    owner,keys,invalid=params.unpack()
+    if owner==sensor:
+        if 'HasAccelerometer' in keys:claim()
+        if 'AccelerometerOrientation' in keys:schedule()
+    if owner==display and 'PowerSaveMode' in keys:claim()
+
+def owner_changed(*args):
+    global claimed
+    claimed=False
+    GLib.timeout_add(750,claim)
+
+for bus,name,path in [(system,sensor,sp),(session,display,dp)]:
+    bus.signal_subscribe(name,'org.freedesktop.DBus.Properties','PropertiesChanged',path,name,
+                         Gio.DBusSignalFlags.NONE,changed,None)
+Gio.bus_watch_name_on_connection(system,sensor,Gio.BusNameWatcherFlags.NONE,owner_changed,owner_changed)
+session.signal_subscribe('org.gnome.ScreenSaver','org.gnome.ScreenSaver','ActiveChanged',
+                         '/org/gnome/ScreenSaver',None,Gio.DBusSignalFlags.NONE,schedule,None)
+lock.connect('changed::orientation-lock',claim)
+GLib.unix_signal_add(GLib.PRIORITY_DEFAULT,signal.SIGTERM,loop.quit)
+GLib.timeout_add_seconds(3,claim)
+loop.run()

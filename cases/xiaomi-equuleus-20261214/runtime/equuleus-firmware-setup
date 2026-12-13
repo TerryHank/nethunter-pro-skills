@@ -1,0 +1,79 @@
+#!/bin/sh
+set -eu
+state=/var/lib/equuleus-pro
+mkdir -p "$state"
+if [ ! -f "$state/install-time.done" ]; then
+  epoch=$(cat /usr/local/share/equuleus-pro/install-epoch)
+  date -u -s "@$epoch"
+  hwclock --systohc --utc 2>/dev/null || true
+  mkdir -p /var/lib/systemd/timesync
+  touch /var/lib/systemd/timesync/clock
+  touch "$state/install-time.done"
+fi
+dest=/usr/lib/firmware/qcom/sdm845/mi8
+start_dsps() {
+  for r in /sys/class/remoteproc/remoteproc*; do
+    [ -r "$r/firmware" ] || continue
+    fw=$(cat "$r/firmware")
+    case "$fw" in
+      qcom/sdm845/mi8/adsp.mbn|qcom/sdm845/mi8/cdsp.mbn)
+        if [ -s "/usr/lib/firmware/$fw" ] && [ "$(cat "$r/state")" = offline ]; then
+          printf 'start\n' > "$r/state" || echo "Could not start $fw" >&2
+        fi ;;
+    esac
+  done
+}
+if [ -f "$state/firmware.done" ] && [ -s "$dest/slpi_us.mdt" ]; then
+  start_dsps
+  exit 0
+fi
+mountroot=/run/equuleus-firmware
+mkdir -p "$mountroot/modem" "$mountroot/vendor" "$mountroot/bluetooth"
+cleanup() {
+  for folder in bluetooth vendor modem; do
+    mountpoint -q "$mountroot/$folder" && umount "$mountroot/$folder" || true
+  done
+}
+trap cleanup EXIT
+mount -t vfat -o ro /dev/disk/by-partlabel/modem "$mountroot/modem"
+mkdir -p "$dest"
+for src in "$mountroot/modem/image/slpi_us".b?? "$mountroot/modem/image/slpi_us.mdt"; do
+  install -m 644 "$src" "$dest/${src##*/}"
+done
+if [ -f "$state/firmware.done" ]; then
+  start_dsps
+  exit 0
+fi
+mount -t ext4 -o ro,noload /dev/disk/by-partlabel/vendor "$mountroot/vendor"
+mount -t vfat -o ro /dev/disk/by-partlabel/bluetooth "$mountroot/bluetooth"
+mkdir -p "$dest" /usr/lib/firmware/qca
+count=0
+for stem in adsp cdsp modem slpi venus; do
+  for src in "$mountroot/modem/image/$stem".b?? "$mountroot/modem/image/$stem".mdt "$mountroot/modem/image/$stem".mbn; do
+    [ -f "$src" ] || continue
+    name=${src##*/}
+    case "$name" in *.mdt) name=${name%.mdt}.mbn ;; esac
+    install -m 644 "$src" "$dest/$name"
+    count=$((count+1))
+  done
+done
+for name in mba.mbn wlanmdsp.mbn adspr.jsn adspua.jsn adsps.jsn cdspr.jsn modemr.jsn modemuw.jsn slpir.jsn slpius.jsn; do
+  src="$mountroot/modem/image/$name"
+  [ ! -f "$src" ] || install -m 644 "$src" "$dest/$name"
+done
+for name in crbtfw21.tlv crnv21.bin; do
+  src="$mountroot/bluetooth/image/$name"
+  [ ! -f "$src" ] || install -m 644 "$src" "/usr/lib/firmware/qca/$name"
+done
+for name in tas2555_uCDSP.bin tas2557_uCDSP.bin tas2557_uCDSP_aac.bin; do
+  src="$mountroot/vendor/firmware/$name"
+  [ ! -f "$src" ] || install -m 644 "$src" "/usr/lib/firmware/$name"
+done
+if [ -f /usr/lib/firmware/tas2557_uCDSP_aac.bin ]; then
+  cp /usr/lib/firmware/tas2557_uCDSP_aac.bin /usr/lib/firmware/tas2557_uCDSP.bin
+fi
+printf 'Copied %s device firmware segments from preserved factory partitions.\n' "$count"
+test -s "$dest/mba.mbn"
+test -s "$dest/modem.mbn"
+touch "$state/firmware.done"
+start_dsps
