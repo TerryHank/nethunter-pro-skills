@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Color Camera
+Name[zh_CN]=彩色相机
+Comment=Front and rear cameras
+Comment[zh_CN]=前后镜头预览与拍照
+Exec=/usr/local/bin/equuleus-color
+Icon=camera-photo
+Terminal=false
+Categories=Graphics;Photography;
+X-Purism-FormFactor=Workstation;Mobile;

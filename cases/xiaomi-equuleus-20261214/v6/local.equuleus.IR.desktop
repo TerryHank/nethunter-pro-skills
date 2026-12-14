@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Infrared Camera
+Name[zh_CN]=红外相机
+Comment=Ambient light monochrome camera
+Exec=/usr/local/bin/equuleus-ir
+Icon=camera-photo-symbolic
+Type=Application
+Terminal=false
+Categories=Graphics;Photography;
+X-Purism-FormFactor=Workstation;Mobile;

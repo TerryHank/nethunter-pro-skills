@@ -1,0 +1,98 @@
+#!/usr/bin/python3
+"""Passive monochrome preview for the equuleus OV9282. No illuminator access."""
+import gi,signal,os,subprocess as sp,threading,re,time,sys,datetime
+from pathlib import Path
+os.environ['GSK_RENDERER'] = 'gl'  # Avoid Vulkan hangs on this SDM845 build.
+gi.require_version('Gtk','4.0')
+gi.require_version('Adw','1')
+from gi.repository import Adw,Gtk,Gdk,GLib,GdkPixbuf
+W,H=1280,800
+DEVICE='/dev/video3'
+TEST='--check' in sys.argv
+app=Adw.Application(application_id='local.equuleus.IR')
+def run(*args):
+    proc=sp.run(args,env=dict(os.environ,LC_ALL='C',LANGUAGE='C'),capture_output=True,timeout=5)
+    if proc.returncode:raise RuntimeError(proc.stderr.decode(errors='replace')[:120])
+    return proc.stdout.decode(errors='replace')
+def setup():
+    media='/dev/media0'
+    def ctl(*args):return run('media-ctl','-d',media,*args)
+    name=next((x for x in re.findall(r'entity \d+: (.+?) \(',ctl('-p')) if x.startswith('ov9282 ')),None)
+    if not name:raise RuntimeError('Missing OV9282')
+    # Leave the system camera's CSID0/VFE0 graph intact across application switches.
+    ctl('-l','"msm_csiphy1":1 -> "msm_csid1":0 [1]')
+    ctl('-l','"msm_csid1":1 -> "msm_vfe1_rdi0":0 [1]')
+    for ent in (name,'msm_csiphy1','msm_csid1','msm_vfe1_rdi0'):
+        ctl('-V',f'"{ent}":0 [fmt:Y10_1X10/{W}x{H} field:none]')
+    run('v4l2-ctl','-d',DEVICE,f'--set-fmt-video=width={W},height={H},pixelformat=Y10P')
+def decode(raw):
+    # Extract the high eight bits of each of the four RAW10 samples per block.
+    grey=bytearray(W*H)
+    for i in range(4):grey[i::4]=raw[i::5]
+    rgb=bytearray(W*H*3)
+    for i in range(3):rgb[i::3]=grey
+    pix=GdkPixbuf.Pixbuf.new_from_bytes(GLib.Bytes.new(bytes(rgb)),GdkPixbuf.Colorspace.RGB,False,8,W,H,W*3)
+    return pix.rotate_simple(GdkPixbuf.PixbufRotation.COUNTERCLOCKWISE)
+class Preview:
+    def __init__(self):
+        self.window=Adw.ApplicationWindow(application=app,title="红外相机",default_width=360,default_height=670)
+        self.proc=None;self.frame=None;self.pending=False;self.closing=False;self.count=0
+        body=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=6)
+        head=Adw.HeaderBar()
+        self.picture=Gtk.Picture(can_shrink=True,keep_aspect_ratio=True,vexpand=True)
+        self.label=Gtk.Label(label="正在连接红外相机…",wrap=True,justify=Gtk.Justification.CENTER)
+        self.save=Gtk.Button(label="拍照",halign=Gtk.Align.CENTER,margin_top=7,margin_bottom=16,sensitive=False)
+        self.save.add_css_class('pill');self.save.add_css_class('suggested-action')
+        self.save.connect("clicked",self.capture)
+        self.window.connect("close-request",self.close)
+        for widget in [head,self.picture,self.label,self.save]:body.append(widget)
+        self.window.set_content(body);self.window.present()
+        signal.signal(signal.SIGTERM, lambda *_: GLib.idle_add(self.window.close))
+        threading.Thread(target=self.read,daemon=True).start()
+        if TEST:GLib.timeout_add_seconds(12,self.window.close)
+    def close(self,*args):
+        self.closing=True
+        if self.proc and self.proc.poll() is None:
+            self.proc.terminate()
+            try:self.proc.wait(timeout=2)
+            except sp.TimeoutExpired:self.proc.kill()
+        if TEST:print('preview frames shown',self.count,flush=True)
+        return False
+    def update(self,frame):
+        if self.closing:return False
+        self.frame=frame;self.pending=False;self.count+=1
+        self.picture.set_pixbuf(frame)
+        if self.count==1:
+            self.label.set_text("环境光成像 · 单色");self.save.set_sensitive(True)
+        if TEST and self.count==12:self.window.close()
+        return False
+    def capture(self,*args):
+        if not self.frame or TEST:return
+        dest=Path(GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES) or Path.home()/'Pictures')
+        try:
+            dest.mkdir(exist_ok=True,parents=True)
+            file=dest/('IR-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'.png')
+            self.frame.savev(str(file),'png',[],[])
+            self.label.set_text('已保存到图片文件夹')
+        except (GLib.Error,OSError):self.label.set_text("无法保存到图片文件夹")
+    def read(self):
+        try:
+            setup()
+            if self.closing:return
+            self.proc=sp.Popen(['v4l2-ctl','-d',DEVICE,'--stream-mmap=4','--stream-to=-'],stdout=sp.PIPE,stderr=sp.DEVNULL)
+            last=0
+            while not self.closing:
+                raw=self.proc.stdout.read(W*H*5//4)
+                if len(raw)!=W*H*5//4:break
+                if self.pending or time.monotonic()-last<.066:continue
+                self.pending=True;last=time.monotonic()
+                GLib.idle_add(self.update,decode(raw))
+        except Exception as exc:print('IR preview:',str(exc)[:120],file=sys.stderr)
+        finally:
+            if self.proc and self.proc.poll() is None:self.proc.terminate()
+            if not self.closing:GLib.idle_add(self.label.set_text,"请关闭其他相机应用后重新打开")
+def activate(app):
+    if app.get_active_window():app.get_active_window().present()
+    else:app.preview=Preview()
+app.connect("activate",activate)
+app.run([sys.argv[0]])

@@ -2,7 +2,9 @@
 
 这套材料针对 equuleus 的已验证 5.12.15 基线。原厂 Android 中的 HAL、其他机型和其他内核 ABI 需要重新评估。案例没有提供跨设备通用刷机包。
 
-## 编译与镜像
+[v6 前置与红外相机](v6/README.zh-CN.md)使用下面的 v5 作为输入。v6 的设备树、CAMSS、前后相机模块和本机配置需要配套更新。
+
+## v5 编译与镜像
 
 1. 取 SDM845 Linux 提交 `e4e9e58aa623cd23295fef29ee66b491a53224cd`，将 `source/baseline-kernel.config` 作为初始配置，使用 AArch64 GCC 11 和 `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-` 执行 `olddefconfig modules_prepare`。本案例没有重新编译全部内核，缺失的专用触控、面板源码仍由机主的已有启动基线提供。
 2. 内核配置启用模块 `BT_RFCOMM`、`BT_BNEP`、`NFC_NXP_NCI`、`NFC_NXP_NCI_I2C`，以及 `BT_RFCOMM_TTY`。蓝牙模块从基础内核的 `net/bluetooth/rfcomm`、`net/bluetooth/bnep` 目录构建。NFC 核心从 `drivers/nfc/nxp-nci` 构建，I²C 部分使用 `source/proto5/i2c.c`。

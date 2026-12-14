@@ -1,0 +1,164 @@
+{
+  "bytes": 32546816,
+  "sha256": "10aaff3f17cfdbd0269bd28391be72e36a5b8250bf2f1f65ba17c85403168a82",
+  "readback": "10aaff3f17cfdbd0269bd28391be72e36a5b8250bf2f1f65ba17c85403168a82",
+  "new_boot": true,
+  "ssh_seconds": 73.44,
+  "raw_frame_tests": [
+    {
+      "sensor": "s5k3t1",
+      "mode": [
+        2592,
+        1940
+      ],
+      "format": "pgAA",
+      "frame_size": 6301120,
+      "rc": 0,
+      "bytes": 18903360,
+      "distinct_frames": 3,
+      "sample_levels": 256
+    },
+    {
+      "sensor": "imx363",
+      "mode": [
+        4032,
+        3024
+      ],
+      "format": "pRAA",
+      "frame_size": 15240960,
+      "rc": 0,
+      "bytes": 45722880,
+      "distinct_frames": 3,
+      "sample_levels": 100
+    },
+    {
+      "sensor": "ov9282",
+      "mode": [
+        1280,
+        800
+      ],
+      "format": "Y10P",
+      "frame_size": 1280000,
+      "rc": 0,
+      "bytes": 3840000,
+      "distinct_frames": 3,
+      "sample_levels": 250
+    },
+    {
+      "sensor": "s5k3t1",
+      "mode": [
+        2592,
+        1940
+      ],
+      "format": "pgAA",
+      "frame_size": 6301120,
+      "rc": 0,
+      "bytes": 18903360,
+      "distinct_frames": 3,
+      "sample_levels": 256
+    },
+    {
+      "sensor": "imx363",
+      "mode": [
+        4032,
+        3024
+      ],
+      "format": "pRAA",
+      "frame_size": 15240960,
+      "rc": 0,
+      "bytes": 45722880,
+      "distinct_frames": 3,
+      "sample_levels": 107
+    }
+  ],
+  "gstreamer_1280x720": [
+    "imx363",
+    "s5k3t1"
+  ],
+  "headset": [
+    {
+      "test": "CVSD",
+      "received_sco_delta": 0,
+      "sent_sco_delta": 1845,
+      "samples": 99301,
+      "peak": 0,
+      "restored_a2dp": true
+    },
+    {
+      "test": "mSBC profile requested",
+      "received_sco_delta": 0,
+      "sent_sco_delta": 737,
+      "samples": 99983,
+      "peak": 0,
+      "restored_a2dp": true
+    },
+    {
+      "test": "temporary WCN3990 settings, CVSD",
+      "received_sco_delta": 0,
+      "sent_sco_delta": 1858,
+      "samples": 100325,
+      "peak": 0,
+      "restored_a2dp": true
+    }
+  ],
+  "fingerprint": "GF9118 not enrolled or verified",
+  "infrared": "OV9282 passive monochrome only, no illumination or face unlock",
+  "long_term_stability": "unverified",
+  "independent_color_preview": [
+    [
+      [
+        "s5k3t1",
+        12
+      ],
+      [
+        "imx363",
+        12
+      ],
+      [
+        "s5k3t1",
+        12
+      ],
+      [
+        "imx363",
+        12
+      ],
+      [
+        "s5k3t1",
+        12
+      ]
+    ],
+    [
+      [
+        "s5k3t1",
+        12
+      ],
+      [
+        "imx363",
+        12
+      ],
+      [
+        "s5k3t1",
+        12
+      ],
+      [
+        "imx363",
+        12
+      ],
+      [
+        "s5k3t1",
+        12
+      ]
+    ]
+  ],
+  "independent_ir_preview": "preview frames shown 12",
+  "imx363_module_sha256": "980e45a2efa7d945d98a77ad4d695854cc1897146373fe101804446116838c4f",
+  "stock_snapshot": "intermittent loading spinner, not accepted",
+  "archive_contains_camera_frames": false,
+  "image_save_test": "not performed",
+  "desktop_entry_checks": {
+    "front_source_active": true,
+    "ir_streamer_active": true,
+    "both_closed": true,
+    "wireplumber_restarts": 0
+  }
+}

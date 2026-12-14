@@ -1,0 +1,188 @@
+#!/usr/bin/python3
+"""Two color sensors on the Mi 8 Pro. Capture stays local. No implicit saving."""
+import datetime
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess as sp
+import sys
+import threading
+import time
+import gi
+os.environ['GSK_RENDERER'] = 'gl'  # Avoid Vulkan hangs on this SDM845 build.
+gi.require_version('Gtk', '4.0')
+gi.require_version('Adw', '1')
+from gi.repository import Adw, Gtk, GLib, GdkPixbuf
+
+W, H = 1280, 720
+TEST = '--check' in sys.argv
+SENSORS = [('s5k3t1', '前置', GdkPixbuf.PixbufRotation.COUNTERCLOCKWISE),
+           ('imx363', '后置', GdkPixbuf.PixbufRotation.CLOCKWISE)]
+app = Adw.Application(application_id='local.equuleus.Color')
+
+def source(sensor):
+    nodes = json.loads(sp.check_output(['pw-dump'], timeout=4))
+    for item in nodes:
+        p = item.get('info', {}).get('props', {})
+        if (item['type'].endswith(':Node') and p.get('media.class') == 'Video/Source'
+                and p.get('device.description') == sensor):
+            return p['node.name']
+    raise RuntimeError('视频设备尚未就绪')
+
+class Camera:
+    def __init__(self):
+        self.window = Adw.ApplicationWindow(application=app, title='彩色相机',
+                                            default_width=360, default_height=680)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        self.picture = Gtk.Picture(can_shrink=True, keep_aspect_ratio=True, vexpand=True)
+        self.label = Gtk.Label(wrap=True)
+        self.snap = Gtk.Button(label='拍照', sensitive=False)
+        self.snap.add_css_class('suggested-action')
+        self.flip = Gtk.Button(label='切换镜头', sensitive=False)
+        controls = Gtk.Box(halign=Gtk.Align.CENTER, spacing=12, margin_bottom=15)
+        for button in [self.snap, self.flip]:
+            controls.append(button)
+            button.add_css_class('pill')
+        for widget in [Adw.HeaderBar(), self.picture, self.label, controls]:
+            box.append(widget)
+        self.proc = self.frame = None
+        self.index = 0
+        self.generation = self.samples = 0
+        self.done = []
+        self.pending = self.closed = False
+        self.window.set_content(box)
+        self.window.connect('close-request', self.close)
+        self.snap.connect('clicked', self.save)
+        self.flip.connect('clicked', self.change)
+        signal.signal(signal.SIGTERM, lambda *_: GLib.idle_add(self.window.close))
+        self.window.present()
+        self.start()
+        if TEST:
+            GLib.timeout_add_seconds(36, self.window.close)
+
+    def stop(self):
+        self.generation += 1
+        self.pending = False
+        p, self.proc = self.proc, None
+        if p and p.poll() is None:
+            p.terminate()
+            try:
+                p.wait(timeout=1)
+            except sp.TimeoutExpired:
+                p.kill()
+                p.wait(timeout=1)
+
+    def close(self, *_):
+        self.closed = True
+        self.stop()
+        if TEST:
+            print(json.dumps(self.done), flush=True)
+        return False
+
+    def start(self):
+        if self.closed:
+            return False
+        self.samples = 0
+        self.label.set_text('正在打开' + SENSORS[self.index][1] + '相机…')
+        threading.Thread(target=self.read, args=(self.generation, self.index), daemon=True).start()
+        return False
+
+    def change(self, *_):
+        self.flip.set_sensitive(False)
+        self.snap.set_sensitive(False)
+        self.stop()
+        self.index = 1 - self.index
+        self.frame = None
+        self.picture.set_paintable(None)
+        self.label.set_text('正在切换镜头…')
+        GLib.timeout_add(650, self.start)
+
+    def failed(self, generation):
+        if generation == self.generation and not self.closed:
+            self.label.set_text('请关闭其他相机应用，再切换镜头重试')
+            self.flip.set_sensitive(True)
+            self.snap.set_sensitive(False)
+            if TEST:
+                self.window.close()
+        return False
+
+    def display(self, generation, pic):
+        if generation != self.generation or self.closed:
+            return False
+        self.pending = False
+        self.frame = pic
+        self.picture.set_pixbuf(pic)
+        self.samples += 1
+        if self.samples == 1:
+            self.label.set_text(SENSORS[self.index][1] + ' · 720p')
+            self.flip.set_sensitive(True)
+            self.snap.set_sensitive(not TEST)
+        if TEST and self.samples == 12:
+            self.done.append([SENSORS[self.index][0], self.samples])
+            if len(self.done) == 5:
+                self.window.close()
+            else:
+                self.flip.emit('clicked')
+        return False
+
+    def save(self, *_):
+        if not self.frame or TEST:
+            return
+        dest = Path(GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
+                    or Path.home() / 'Pictures')
+        try:
+            dest.mkdir(exist_ok=True, parents=True)
+            path = dest / datetime.datetime.now().strftime('Camera-%Y%m%d-%H%M%S-%f.jpg')
+            self.frame.savev(str(path), 'jpeg', ['quality'], ['95'])
+            self.label.set_text('已保存到图片文件夹')
+        except (GLib.Error, OSError):
+            self.label.set_text('无法保存到图片文件夹')
+
+    def read(self, generation, index):
+        proc = None
+        try:
+            sensor, _, rotation = SENSORS[index]
+            name = source(sensor)
+            if self.closed or generation != self.generation:
+                return
+            proc = sp.Popen(['gst-launch-1.0', '-q', 'pipewiresrc', 'target-object=' + name,
+                             'stream-properties=props,media.type=Video,media.category=Capture,media.role=Camera',
+                             '!', 'video/x-raw,width=1280,height=720', '!', 'videoconvert', '!',
+                             'video/x-raw,format=RGB', '!', 'fdsink', 'fd=1', 'sync=false'],
+                            stdout=sp.PIPE, stderr=sp.DEVNULL)
+            if self.closed or generation != self.generation:
+                return
+            self.proc = proc
+            last = 0
+            while not self.closed and generation == self.generation:
+                raw = proc.stdout.read(W * H * 3)
+                if len(raw) != W * H * 3:
+                    break
+                if self.pending or time.monotonic() - last < .05:
+                    continue
+                if self.closed or generation != self.generation:
+                    break
+                last = time.monotonic()
+                self.pending = True
+                pix = GdkPixbuf.Pixbuf.new_from_bytes(GLib.Bytes.new(raw),
+                    GdkPixbuf.Colorspace.RGB, False, 8, W, H, W * 3)
+                GLib.idle_add(self.display, generation, pix.rotate_simple(rotation))
+        except (RuntimeError, ValueError, OSError, sp.SubprocessError):
+            pass
+        finally:
+            if proc and proc.poll() is None:
+                proc.terminate()
+            if generation == self.generation and not self.closed:
+                GLib.idle_add(self.failed, generation)
+
+def activate(app):
+    if app.get_active_window():
+        app.get_active_window().present()
+    else:
+        app.camera = Camera()
+
+app.connect('activate', activate)
+app.run([sys.argv[0]])
+if TEST and (not hasattr(app, 'camera') or len(app.camera.done) != 5):
+    sys.exit(1)
