@@ -3,6 +3,8 @@
 import unittest
 
 from analyze import route, summarize
+from compare_loads import summarize_trial
+from pump_check import classify
 
 
 def sample(t, **extra):
@@ -68,6 +70,60 @@ class Measurements(unittest.TestCase):
         self.assertEqual(out["longest_qc2"]["duration_s"], 2)
         self.assertAlmostEqual(out["longest_qc2"]["counter_delta_mah"], 0.6)
         self.assertEqual(out["missing"], 1)
+
+    def test_fixed_supply_is_not_pps(self):
+        for kind, mode, tcpm in (
+            ("qc2", "default", 1),
+            ("qc2", "default", 2),
+            ("pd", "usb_power_delivery", 1),
+            ("qc3", "usb_power_delivery", 1),
+        ):
+            out = classify(kind, mode, tcpm, 0)
+            self.assertFalse(out["adjustable_candidate"])
+        out = classify("qc2", "default", 1, 1)
+        self.assertTrue(out["pump_reported_online"])
+        self.assertIn("unexpected", out["status"])
+
+    def test_adjustable_candidate_only(self):
+        for kind, mode, tcpm in (
+            ("pd", "usb_power_delivery", 2),
+            ("qc3p-27", "default", 1),
+        ):
+            out = classify(kind, mode, tcpm, 0)
+            self.assertTrue(out["adjustable_candidate"])
+            self.assertFalse(out["pump_reported_online"])
+            self.assertIn("candidate only", out["status"])
+
+    def test_trial_separates_idle_and_recovery(self):
+        rows = []
+        for workers, seconds in ((0, 16), (1, 14), (2, 16), (4, 20), (0, 22)):
+            for i in range(seconds):
+                rows.append(
+                    sample(
+                        len(rows),
+                        cp_health="Good",
+                        load_workers=workers,
+                        phase_second=i,
+                    )
+                )
+        out = summarize_trial(rows)
+        self.assertEqual(len(out["stages_after_two_samples"]), 5)
+        self.assertEqual(
+            out["stages_after_two_samples"][-1]["measurements"]["samples"], 20
+        )
+        for clipped in (rows[:-2], rows[:33] + rows[34:]):
+            with self.assertRaises(ValueError):
+                summarize_trial(clipped)
+        for key, val in (
+            ("cp_health", "Fault"),
+            ("pump", 1),
+            ("usb_v", 5.1),
+            ("time", 2000),
+        ):
+            broken = rows.copy()
+            broken[25] = rows[25] | {key: val}
+            with self.assertRaises(ValueError):
+                summarize_trial(broken)
 
     def test_no_private_fields(self):
         rows = [

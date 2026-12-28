@@ -309,26 +309,49 @@ def qc_safe(ch):
     )
 
 
-def qc_adc(high):
+def mt6360_channel(k):
     dev = next(
         p.parent
         for p in Path("/sys/bus/iio/devices").glob("iio:device*/name")
         if "mt6360" in read(p)
     )
 
-    def channel(k):
-        return (num(dev / (k + "_raw")) + num(dev / (k + "_offset"))) * num(
-            dev / (k + "_scale")
-        )
+    return (num(dev / (k + "_raw")) + num(dev / (k + "_offset"))) * num(
+        dev / (k + "_scale")
+    )
 
-    a = channel("in_voltage2")
+
+def qc_adc(high):
+    a = mt6360_channel("in_voltage2")
     b = num(PS / "bq25970/voltage_now")
     lo, hi = (8300000, 9500000) if high else (4750000, 5400000)
     return (
         lo <= min(a, b) <= max(a, b) <= hi
         and abs(a - b) < 300000
-        and 0 <= channel("in_current5") < 1500000
+        and 0 <= mt6360_channel("in_current5") < 1500000
     )
+
+
+def input_allowance(base, current, ibus, rail, advertised):
+    """Allow system demand on the main buck without raising battery current.
+
+    Only on a dual-verified QC2 session. The 1.5 A ceiling also has to be
+    explicitly available at the connector and from the thermal controller.
+    """
+    if advertised != 1500000 or rail < 8500000 or not 0 <= ibus < 1500000:
+        return base
+    if ibus >= current - 130000:
+        return min(current + 150000, 1500000)
+    if current <= base + 100000 and ibus <= base - 150000:
+        return base
+    if ibus <= current - 330000:
+        return max(base, current - 100000)
+    return current
+
+
+def connector_limit():
+    pd = next(PS.glob("tcpm-source-psy-*"))
+    return min(num(pd / "current_max"), num(pd / "current_now"))
 
 
 def qc_source():
@@ -382,6 +405,7 @@ class Controller:
         self.matches = 0
         self.index = 0
         self.tapered = False
+        self.next_input_check = 0
         self.owned = BASE
         self.returning = False
 
@@ -506,20 +530,60 @@ class Controller:
             self.start = now
         self.due = now + 0.65
         uv = num(PS / "battery/voltage_now")
-        level, self.tapered = choose_level(
-            self.index, now - self.start, uv, self.tapered
-        )
+        level, tapered = choose_level(self.index, now - self.start, uv, self.tapered)
         if level == 0:
             return self.fallback(ch)
-        if level == self.index:
-            return "active"
+        # A system load can lower measured VBAT and IBAT at the same time.
+        # Don't mistake that dip for room to raise cell current.
+        if (
+            self.index
+            and level > self.index
+            and (
+                num(PS / "battery/current_now") < self.owned[1] - 175000
+                or self.owned[0] > QC_STEPS[self.index - 1][0]
+            )
+        ):
+            level = self.index
+        else:
+            self.tapered = tapered
         target = QC_STEPS[level - 1]
-        increasing = level > self.index
-        # Reduce cell current before input current. Revalidate on every write.
-        for i in (0, 1) if increasing else (1, 0):
+        source_only = level == self.index
+        if source_only:
+            if now < self.next_input_check:
+                return "active"
+            self.next_input_check = now + 2
+            icl = input_allowance(
+                target[0],
+                self.owned[0],
+                mt6360_channel("in_current5"),
+                num(PS / "bq25970/voltage_now"),
+                connector_limit(),
+            )
+            if icl == self.owned[0]:
+                return "active"
+            target = (icl, self.owned[1])
+        # First reduce any limit that must come down, then apply increases.
+        order = (1, 0) if target[1] < self.owned[1] else (0, 1)
+        for i in order:
+            if target[i] == self.owned[i]:
+                continue
             if actual(ch) != self.owned or not qc_verified(ch) or not marker().exists():
                 return self.fallback(ch)
-            if increasing and num(PS / "battery/voltage_now") >= QC_STEP_UV:
+            increasing = target[i] > self.owned[i]
+            if (
+                increasing
+                and source_only
+                and (
+                    connector_limit() < target[i]
+                    or num(PS / "bq25970/voltage_now") < 8500000
+                )
+            ):
+                return "active"
+            if (
+                increasing
+                and not source_only
+                and num(PS / "battery/voltage_now") >= QC_STEP_UV
+            ):
                 return self.fallback(ch)
             new = list(self.owned)
             new[i] = target[i]
@@ -535,9 +599,12 @@ class Controller:
                 save(self.owned)
             if actual(ch) != self.owned:
                 return self.fallback(ch)
+        if source_only:
+            return f"QC2 system input={target[0]} charge={target[1]}"
+        self.next_input_check = now + 2
         self.start = time.monotonic()
+        action = "ramp" if level > self.index else "taper"
         self.index = level
-        action = "ramp" if increasing else "taper"
         return f"QC2 {action} VBAT={uv} input={target[0]} charge={target[1]}"
 
 

@@ -365,6 +365,7 @@ class TestWall(unittest.TestCase):
             self.controller.tick(self.ch, t)
             self.assertEqual(wall.actual(self.ch), wall.BASE)
         for t, pair in enumerate(wall.QC_STEPS, start=25):
+            put(self.bat / "current_now", self.controller.owned[1] - 50000)
             self.controller.tick(self.ch, t)
             self.assertEqual(wall.actual(self.ch), pair)
         wall.transition(self.ch)
@@ -551,6 +552,74 @@ class TestWall(unittest.TestCase):
                 self.assertFalse(wall.marker().exists())
                 self.assertEqual(wall.actual(self.ch), wall.BASE)
                 self.assertFalse((self.xm / "qc_mode").exists())
+
+    def test_system_headroom_only_with_budget(self):
+        for advertised in (0, 500000, 1000000):
+            self.assertEqual(
+                wall.input_allowance(650000, 950000, 850000, 8700000, advertised),
+                650000,
+            )
+        for rail, ibus in ((8499000, 700000), (8650000, -1), (8760000, 1500000)):
+            self.assertEqual(
+                wall.input_allowance(650000, 950000, ibus, rail, 1500000), 650000
+            )
+        self.assertEqual(
+            wall.input_allowance(650000, 650000, 540000, 8700000, 1500000), 800000
+        )
+        self.assertEqual(
+            wall.input_allowance(650000, 800000, 560000, 8700000, 1500000), 800000
+        )
+        self.assertEqual(
+            wall.input_allowance(650000, 950000, 480000, 8700000, 1500000), 850000
+        )
+        self.assertEqual(
+            wall.input_allowance(650000, 1400000, 1320000, 8700000, 1500000), 1500000
+        )
+
+    @patch("wall.mt6360_channel", return_value=545000)
+    @patch("wall.qc_adc", return_value=True)
+    @patch("wall.time.monotonic", return_value=10)
+    def test_busy_handset_does_not_raise_cell_current(self, clock, adc, channel):
+        self.qc_start()
+        put(self.pump / "voltage_now", 8777000)
+        for t in range(12, 18):
+            self.controller.tick(self.ch, t)
+        put(self.bat / "current_now", 447000)
+        put(self.bat / "voltage_now", 4130000)
+        self.controller.tapered = True
+        self.controller.tick(self.ch, 30)
+        self.assertEqual(wall.actual(self.ch), (800000, 900000))
+        self.assertTrue(self.controller.tapered)
+        channel.return_value = 681000
+        self.controller.tick(self.ch, 33)
+        self.assertEqual(wall.actual(self.ch), (950000, 900000))
+        self.assertEqual(tuple(json.loads(wall.read(wall.SAVED))), wall.actual(self.ch))
+        put(self.bat / "current_now", 856000)
+        put(self.bat / "voltage_now", 4245000)
+        channel.return_value = 474000
+        for t in (36, 39, 42, 45):
+            self.controller.tick(self.ch, t)
+        self.assertEqual(wall.actual(self.ch), wall.QC_STEPS[0])
+        self.assertTrue(self.controller.tapered)
+        put(self.bat / "voltage_now", 4320000)
+        self.controller.tick(self.ch, 48)
+        self.assertEqual(wall.actual(self.ch), wall.BASE)
+        self.assertEqual(wall.read(self.xm / "qc_mode"), "qc2-5v")
+
+    @patch("wall.mt6360_channel", return_value=545000)
+    @patch("wall.qc_adc", return_value=True)
+    @patch("wall.time.monotonic", return_value=10)
+    def test_system_budget_yields_to_other_services(self, clock, adc, channel):
+        self.qc_start()
+        put(self.pump / "voltage_now", 8777000)
+        for t in range(12, 18):
+            self.controller.tick(self.ch, t)
+        self.controller.tick(self.ch, 30)
+        self.assertEqual(wall.actual(self.ch), (800000, 900000))
+        put(self.ch / "input_current_limit", 450000)
+        self.controller.tick(self.ch, 33)
+        self.assertEqual(wall.actual(self.ch), (450000, 500000))
+        self.assertFalse(wall.marker().exists())
 
     def test_sensor_bounds(self):
         d = wall.RUN / "mt6360"

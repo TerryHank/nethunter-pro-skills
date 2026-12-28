@@ -1,0 +1,801 @@
+{
+  "earlier_controlled_qc2": {
+    "peak_w": 8.0859,
+    "peak_v": 8.602,
+    "peak_a": 0.94,
+    "highest_stage_s": 95.908,
+    "stage_mean_w": 7.8742,
+    "battery_mean_w": 7.1115
+  },
+  "controller_before": "085f57729f9cf7d1d247941a44812a027b841f4c7a452124ea6a4ad9f383288a",
+  "controller_after": "1e28f800544e269bb96d7e1951057ff120a52f7bca879ef591bcd5fd865af2de",
+  "xmusb350_module_sha256": "90219f7410e80a095d818d9473c2a0de180218b7797dd8a4856e88ecd33057f5",
+  "pump_snapshot": {
+    "route": "QC2",
+    "pump_reported_online": false,
+    "adjustable_candidate": false,
+    "status": "no adjustable source observed",
+    "pump_model": "BQ25968",
+    "pump_health": "Good",
+    "pump_ibus_ua": 0,
+    "vbus_uv": 8821000,
+    "pump_vbat_uv": 4232000,
+    "cell_uv": 4254000,
+    "main_cv_uv": 4350000,
+    "main_icl_ua": 650000,
+    "main_fcc_ua": 900000
+  },
+  "automatic_session": {
+    "routes": [
+      "offline",
+      "other",
+      "qc2-verified"
+    ],
+    "qc2_9v_intervals": 1,
+    "longest_qc2": {
+      "samples": 334,
+      "duration_s": 333.03,
+      "desktop_pct": [
+        82.739,
+        85.976
+      ],
+      "vbatt_mv": [
+        4134.0,
+        4284.0
+      ],
+      "max_c": 24.2,
+      "vbus_v": [
+        8.7,
+        8.8675
+      ],
+      "max_adc_gap_v": 0.0835,
+      "avg_cell_ma": 830.528,
+      "avg_net_w": 3.528,
+      "counter_delta_mah": 75.761,
+      "all_good": true,
+      "screen_off_fraction": 1,
+      "avg_input_w": 4.878,
+      "peak_w": 6.948
+    },
+    "levels_s_input_ma_charge_ma_cell_mv": [
+      [
+        0.0,
+        500,
+        500,
+        4134.0
+      ],
+      [
+        3.0,
+        650,
+        900,
+        4154.0
+      ],
+      [
+        17.2,
+        750,
+        900,
+        4244.0
+      ],
+      [
+        18.0,
+        750,
+        1100,
+        4244.0
+      ],
+      [
+        23.0,
+        650,
+        900,
+        4284.0
+      ],
+      [
+        31.3,
+        800,
+        900,
+        4284.0
+      ],
+      [
+        45.1,
+        950,
+        900,
+        4249.0
+      ],
+      [
+        80.0,
+        850,
+        900,
+        4246.0
+      ],
+      [
+        82.0,
+        750,
+        900,
+        4246.0
+      ],
+      [
+        84.0,
+        650,
+        900,
+        4252.0
+      ],
+      [
+        118.0,
+        800,
+        900,
+        4248.0
+      ],
+      [
+        124.0,
+        700,
+        900,
+        4248.0
+      ],
+      [
+        127.0,
+        650,
+        900,
+        4252.0
+      ],
+      [
+        140.0,
+        800,
+        900,
+        4247.0
+      ],
+      [
+        142.1,
+        950,
+        900,
+        4247.0
+      ],
+      [
+        190.0,
+        850,
+        900,
+        4222.0
+      ],
+      [
+        192.0,
+        750,
+        900,
+        4222.0
+      ],
+      [
+        195.0,
+        650,
+        900,
+        4222.0
+      ]
+    ],
+    "pump_observed": false,
+    "direct_protocol_observed": false,
+    "missing": 0
+  },
+  "compared_loads": {
+    "baseline": {
+      "all": {
+        "samples": 88,
+        "duration_s": 86.33,
+        "desktop_pct": [
+          79.351,
+          80.195
+        ],
+        "vbatt_mv": [
+          4130.0,
+          4310.0
+        ],
+        "max_c": 23.2,
+        "vbus_v": [
+          8.7125,
+          8.81
+        ],
+        "max_adc_gap_v": 0.0115,
+        "avg_cell_ma": 783.594,
+        "avg_net_w": 3.318,
+        "counter_delta_mah": 19.751,
+        "all_good": true,
+        "screen_off_fraction": 1,
+        "avg_input_w": 5.16,
+        "peak_w": 6.231
+      },
+      "stages_after_two_samples": [
+        {
+          "workers": 0,
+          "seconds_requested": 16,
+          "icl_ma": [
+            650
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 14,
+            "duration_s": 13.0,
+            "desktop_pct": [
+              79.452,
+              79.553
+            ],
+            "vbatt_mv": [
+              4239.0,
+              4241.0
+            ],
+            "max_c": 22.5,
+            "vbus_v": [
+              8.805,
+              8.81
+            ],
+            "max_adc_gap_v": 0.005,
+            "avg_cell_ma": 851.048,
+            "avg_net_w": 3.608,
+            "counter_delta_mah": 2.364,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 4.142,
+            "peak_w": 4.294
+          }
+        },
+        {
+          "workers": 1,
+          "seconds_requested": 14,
+          "icl_ma": [
+            650
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 12,
+            "duration_s": 11.0,
+            "desktop_pct": [
+              79.553,
+              79.653
+            ],
+            "vbatt_mv": [
+              4213.0,
+              4241.0
+            ],
+            "max_c": 22.4,
+            "vbus_v": [
+              8.7775,
+              8.78
+            ],
+            "max_adc_gap_v": 0.003,
+            "avg_cell_ma": 770.06,
+            "avg_net_w": 3.252,
+            "counter_delta_mah": 2.333,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 4.785,
+            "peak_w": 4.785
+          }
+        },
+        {
+          "workers": 2,
+          "seconds_requested": 16,
+          "icl_ma": [
+            750
+          ],
+          "fcc_ma": [
+            1100
+          ],
+          "measurements": {
+            "samples": 14,
+            "duration_s": 12.95,
+            "desktop_pct": [
+              79.653,
+              79.8
+            ],
+            "vbatt_mv": [
+              4130.0,
+              4187.0
+            ],
+            "max_c": 22.4,
+            "vbus_v": [
+              8.745,
+              8.7475
+            ],
+            "max_adc_gap_v": 0.004,
+            "avg_cell_ma": 447.301,
+            "avg_net_w": 1.858,
+            "counter_delta_mah": 1.586,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 5.5,
+            "peak_w": 5.509
+          }
+        },
+        {
+          "workers": 4,
+          "seconds_requested": 20,
+          "icl_ma": [
+            800,
+            850
+          ],
+          "fcc_ma": [
+            1200,
+            1300
+          ],
+          "measurements": {
+            "samples": 18,
+            "duration_s": 16.9,
+            "desktop_pct": [
+              79.8,
+              79.945
+            ],
+            "vbatt_mv": [
+              4187.0,
+              4214.0
+            ],
+            "max_c": 22.6,
+            "vbus_v": [
+              8.7125,
+              8.73
+            ],
+            "max_adc_gap_v": 0.004,
+            "avg_cell_ma": 695.733,
+            "avg_net_w": 2.92,
+            "counter_delta_mah": 3.387,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 5.947,
+            "peak_w": 6.231
+          }
+        },
+        {
+          "workers": 0,
+          "seconds_requested": 22,
+          "icl_ma": [
+            750,
+            850
+          ],
+          "fcc_ma": [
+            1100,
+            1300
+          ],
+          "measurements": {
+            "samples": 20,
+            "duration_s": 19.0,
+            "desktop_pct": [
+              79.945,
+              80.195
+            ],
+            "vbatt_mv": [
+              4214.0,
+              4310.0
+            ],
+            "max_c": 23.2,
+            "vbus_v": [
+              8.7325,
+              8.7725
+            ],
+            "max_adc_gap_v": 0.004,
+            "avg_cell_ma": 1066.132,
+            "avg_net_w": 4.568,
+            "counter_delta_mah": 5.86,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 5.21,
+            "peak_w": 5.873
+          }
+        }
+      ]
+    },
+    "adaptive": {
+      "all": {
+        "samples": 88,
+        "duration_s": 86.4,
+        "desktop_pct": [
+          82.78,
+          83.683
+        ],
+        "vbatt_mv": [
+          4244.0,
+          4284.0
+        ],
+        "max_c": 23.3,
+        "vbus_v": [
+          8.7,
+          8.835
+        ],
+        "max_adc_gap_v": 0.021,
+        "avg_cell_ma": 868.745,
+        "avg_net_w": 3.695,
+        "counter_delta_mah": 18.888,
+        "all_good": true,
+        "screen_off_fraction": 1,
+        "avg_input_w": 5.336,
+        "peak_w": 6.936
+      },
+      "stages_after_two_samples": [
+        {
+          "workers": 0,
+          "seconds_requested": 16,
+          "icl_ma": [
+            650,
+            750
+          ],
+          "fcc_ma": [
+            900,
+            1100
+          ],
+          "measurements": {
+            "samples": 14,
+            "duration_s": 13.03,
+            "desktop_pct": [
+              82.78,
+              82.985
+            ],
+            "vbatt_mv": [
+              4244.0,
+              4284.0
+            ],
+            "max_c": 22.6,
+            "vbus_v": [
+              8.765,
+              8.81
+            ],
+            "max_adc_gap_v": 0.012,
+            "avg_cell_ma": 946.655,
+            "avg_net_w": 4.038,
+            "counter_delta_mah": 2.566,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 4.43,
+            "peak_w": 4.996
+          }
+        },
+        {
+          "workers": 1,
+          "seconds_requested": 14,
+          "icl_ma": [
+            650,
+            800
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 12,
+            "duration_s": 10.97,
+            "desktop_pct": [
+              82.985,
+              83.091
+            ],
+            "vbatt_mv": [
+              4247.0,
+              4284.0
+            ],
+            "max_c": 22.6,
+            "vbus_v": [
+              8.74,
+              8.7775
+            ],
+            "max_adc_gap_v": 0.01,
+            "avg_cell_ma": 879.11,
+            "avg_net_w": 3.74,
+            "counter_delta_mah": 2.478,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 5.312,
+            "peak_w": 5.425
+          }
+        },
+        {
+          "workers": 2,
+          "seconds_requested": 16,
+          "icl_ma": [
+            950
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 14,
+            "duration_s": 13.0,
+            "desktop_pct": [
+              83.091,
+              83.293
+            ],
+            "vbatt_mv": [
+              4248.0,
+              4249.0
+            ],
+            "max_c": 22.7,
+            "vbus_v": [
+              8.7,
+              8.7475
+            ],
+            "max_adc_gap_v": 0.0205,
+            "avg_cell_ma": 840.454,
+            "avg_net_w": 3.571,
+            "counter_delta_mah": 2.383,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 6.503,
+            "peak_w": 6.551
+          }
+        },
+        {
+          "workers": 4,
+          "seconds_requested": 20,
+          "icl_ma": [
+            950
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 18,
+            "duration_s": 16.92,
+            "desktop_pct": [
+              83.293,
+              83.48
+            ],
+            "vbatt_mv": [
+              4244.0,
+              4248.0
+            ],
+            "max_c": 22.9,
+            "vbus_v": [
+              8.705,
+              8.725
+            ],
+            "max_adc_gap_v": 0.021,
+            "avg_cell_ma": 836.012,
+            "avg_net_w": 3.549,
+            "counter_delta_mah": 4.377,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 6.552,
+            "peak_w": 6.936
+          }
+        },
+        {
+          "workers": 0,
+          "seconds_requested": 22,
+          "icl_ma": [
+            650,
+            750,
+            850
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 20,
+            "duration_s": 18.88,
+            "desktop_pct": [
+              83.48,
+              83.683
+            ],
+            "vbatt_mv": [
+              4246.0,
+              4252.0
+            ],
+            "max_c": 23.3,
+            "vbus_v": [
+              8.815,
+              8.835
+            ],
+            "max_adc_gap_v": 0.017,
+            "avg_cell_ma": 850.647,
+            "avg_net_w": 3.616,
+            "counter_delta_mah": 4.74,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 4.196,
+            "peak_w": 4.394
+          }
+        }
+      ]
+    },
+    "extended": {
+      "all": {
+        "samples": 89,
+        "duration_s": 87.59,
+        "desktop_pct": [
+          83.885,
+          84.732
+        ],
+        "vbatt_mv": [
+          4222.0,
+          4252.0
+        ],
+        "max_c": 24.2,
+        "vbus_v": [
+          8.705,
+          8.8375
+        ],
+        "max_adc_gap_v": 0.027,
+        "avg_cell_ma": 809.162,
+        "avg_net_w": 3.432,
+        "counter_delta_mah": 19.809,
+        "all_good": true,
+        "screen_off_fraction": 1,
+        "avg_input_w": 5.593,
+        "peak_w": 6.928
+      },
+      "stages_after_two_samples": [
+        {
+          "workers": 0,
+          "seconds_requested": 15,
+          "icl_ma": [
+            650,
+            700
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 13,
+            "duration_s": 12.04,
+            "desktop_pct": [
+              83.885,
+              83.99
+            ],
+            "vbatt_mv": [
+              4247.0,
+              4252.0
+            ],
+            "max_c": 23.4,
+            "vbus_v": [
+              8.8075,
+              8.815
+            ],
+            "max_adc_gap_v": 0.0055,
+            "avg_cell_ma": 851.253,
+            "avg_net_w": 3.618,
+            "counter_delta_mah": 2.373,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 4.172,
+            "peak_w": 4.297
+          }
+        },
+        {
+          "workers": 4,
+          "seconds_requested": 12,
+          "icl_ma": [
+            800,
+            950
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 10,
+            "duration_s": 9.08,
+            "desktop_pct": [
+              84.092,
+              84.163
+            ],
+            "vbatt_mv": [
+              4235.0,
+              4247.0
+            ],
+            "max_c": 23.4,
+            "vbus_v": [
+              8.705,
+              8.735
+            ],
+            "max_adc_gap_v": 0.017,
+            "avg_cell_ma": 845.459,
+            "avg_net_w": 3.587,
+            "counter_delta_mah": 1.667,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 6.447,
+            "peak_w": 6.928
+          }
+        },
+        {
+          "workers": 6,
+          "seconds_requested": 18,
+          "icl_ma": [
+            950
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 16,
+            "duration_s": 15.0,
+            "desktop_pct": [
+              84.163,
+              84.251
+            ],
+            "vbatt_mv": [
+              4235.0,
+              4243.0
+            ],
+            "max_c": 23.5,
+            "vbus_v": [
+              8.71,
+              8.7175
+            ],
+            "max_adc_gap_v": 0.005,
+            "avg_cell_ma": 812.836,
+            "avg_net_w": 3.447,
+            "counter_delta_mah": 4.424,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 6.786,
+            "peak_w": 6.924
+          }
+        },
+        {
+          "workers": 8,
+          "seconds_requested": 20,
+          "icl_ma": [
+            950
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 18,
+            "duration_s": 17.0,
+            "desktop_pct": [
+              84.352,
+              84.44
+            ],
+            "vbatt_mv": [
+              4222.0,
+              4241.0
+            ],
+            "max_c": 23.8,
+            "vbus_v": [
+              8.7075,
+              8.7125
+            ],
+            "max_adc_gap_v": 0.0045,
+            "avg_cell_ma": 745.036,
+            "avg_net_w": 3.151,
+            "counter_delta_mah": 4.137,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 6.902,
+            "peak_w": 6.905
+          }
+        },
+        {
+          "workers": 0,
+          "seconds_requested": 24,
+          "icl_ma": [
+            650,
+            750,
+            850
+          ],
+          "fcc_ma": [
+            900
+          ],
+          "measurements": {
+            "samples": 22,
+            "duration_s": 21.0,
+            "desktop_pct": [
+              84.529,
+              84.732
+            ],
+            "vbatt_mv": [
+              4222.0,
+              4252.0
+            ],
+            "max_c": 24.2,
+            "vbus_v": [
+              8.8225,
+              8.8375
+            ],
+            "max_adc_gap_v": 0.0145,
+            "avg_cell_ma": 816.123,
+            "avg_net_w": 3.464,
+            "counter_delta_mah": 4.745,
+            "all_good": true,
+            "screen_off_fraction": 1,
+            "avg_input_w": 4.189,
+            "peak_w": 4.346
+          }
+        }
+      ]
+    }
+  }
+}

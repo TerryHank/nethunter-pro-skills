@@ -1,4 +1,50 @@
 {
+  "direct_charge_references": {
+    "pps_capability": {
+      "code": "0xf26a3c",
+      "data": "0x195ed13"
+    },
+    "pps_fallback": {
+      "code": "0xf27828",
+      "data": "0x189dc21"
+    },
+    "pump_input_high": {
+      "code": "0xf2a898",
+      "data": "0x195f1fe"
+    },
+    "pump_input_low": {
+      "code": "0xf2ad48",
+      "data": "0x195f1bb"
+    },
+    "pump_input_ok": {
+      "code": "0xf2adb8",
+      "data": "0x18c0285"
+    },
+    "near_constant_voltage": {
+      "code": "0xf2b7d4",
+      "data": "0x191fc88"
+    },
+    "pump_taper": {
+      "code": "0xf2b8ac",
+      "data": "0x18ef6d6"
+    },
+    "qc3_fallback": {
+      "code": "0xf2ba24",
+      "data": "0x189dc80"
+    },
+    "qc3p_fallback": {
+      "code": "0xf2babc",
+      "data": "0x189dcdd"
+    },
+    "main_charger": {
+      "code": "0xf2bdf0",
+      "data": "0x1900da6"
+    },
+    "qc2_low_voltage": {
+      "code": "0xf2cb0c",
+      "data": "0x199d26d"
+    }
+  },
   "kernel": "4.14.186-perf-00252-g2f26b5917fd6",
   "switch_charging": {
     "switch_qc2_input_ua": 1500000,
@@ -39,6 +85,27 @@
       700000,
       600000,
       500000
-    ]
+    ],
+    "cp_qc30": {
+      "mi,qc3-bat-volt-max": 4480,
+      "mi,qc3-bat-curr-max": 3600,
+      "mi,qc3-bus-volt-max": 12000,
+      "mi,qc3-bus-curr-max": 2100,
+      "mi,qc3-non-ffc-bat-volt-max": 4450,
+      "mi,qc3-27w-bat-curr-max": 5400,
+      "mi,qc3-27w-bus-curr-max": 2700,
+      "mi,qc3p-bat-curr-max": 4500,
+      "mi,qc3p-bus-curr-max": 2300
+    },
+    "pps": {
+      "xm_pps_single_charger_input_current": 3000000,
+      "xm_pps_single_charger_current": 6000000,
+      "xm_pps_dual_charger_input_current": 3000000,
+      "xm_pps_dual_charger_chg1_current": 500000,
+      "xm_pps_dual_charger_chg2_current": 2500000,
+      "xm_pps_max_vbus": 12000000,
+      "xm_pps_max_ibus": 3000000,
+      "xm_pps_single_charger_current_non_verified_pps": 4800000
+    }
   }
 }

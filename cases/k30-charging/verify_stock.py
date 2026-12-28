@@ -25,6 +25,7 @@ def overlay_fields(b):
     magic, length, off, strings = struct.unpack_from(">4I", b)
     check(magic == 0xD00DFEED and length <= len(b), "Unexpected FDT")
     fields = {}
+    pump = {}
     nodes = []
     while off < length:
         tag = struct.unpack_from(">I", b, off)[0]
@@ -41,6 +42,8 @@ def overlay_fields(b):
             name = b[strings + k : b.index(b"\0", strings + k)].decode()
             if nodes[-2:] == ["fragment@64", "__overlay__"]:
                 fields[name] = b[off : off + n]
+            elif nodes[-2:] == ["fragment@76", "__overlay__"]:
+                pump[name] = b[off : off + n]
             off = (off + n + 3) & ~3
         elif tag == 9:
             break
@@ -68,6 +71,20 @@ def overlay_fields(b):
     props["qc2_icl"] = [
         v[0] for v in struct.iter_unpack(">I", fields["qcom,thermal-mitigation-qc2"])
     ]
+    check(
+        pump["compatible"] == b"xiaomi,cp-qc30\x00" and pump["status"] == b"okay\x00",
+        "Unexpected charge pump policy",
+    )
+    props["cp_qc30"] = {
+        k: int.from_bytes(v, "big")
+        for k, v in pump.items()
+        if k.startswith("mi,qc3") and len(v) == 4
+    }
+    props["pps"] = {
+        k: int.from_bytes(v, "big")
+        for k, v in fields.items()
+        if k.startswith("xm_pps") and len(v) == 4
+    }
     return props
 
 
@@ -134,7 +151,35 @@ def audit(image, overlay):
     check(
         values["direct_charge_soc_cmp"] == [89, 89], "Direct-charge condition mismatch"
     )
+    # Direct, version-pinned references to diagnostic strings. Check both
+    # instructions and the resolved data. A reference doesn't imply execution.
+    refs = {
+        "pps_capability": (0xF26A30, 0xF26A3C, b"pps support"),
+        "pps_fallback": (0xF27820, 0xF27828, b"switching charger"),
+        "pump_input_high": (0xF2A890, 0xF2A898, b"vbus is too high"),
+        "pump_input_low": (0xF2AD40, 0xF2AD48, b"vbus is too low"),
+        "pump_input_ok": (0xF2ADB0, 0xF2ADB8, b"vbus is ok"),
+        "near_constant_voltage": (0xF2B7C4, 0xF2B7D4, b"sw_near_cv"),
+        "pump_taper": (0xF2B8A4, 0xF2B8AC, b"fc2_taper_timer"),
+        "qc3_fallback": (0xF2BA1C, 0xF2BA24, b"switching charger"),
+        "qc3p_fallback": (0xF2BAB4, 0xF2BABC, b"switching charger"),
+        "main_charger": (0xF2BDE8, 0xF2BDF0, b"Move to switch"),
+        "qc2_low_voltage": (0xF2CB00, 0xF2CB0C, b"qc20 5V"),
+    }
+    evidence_sites = {}
+    for label, (page, add, token) in refs.items():
+        op, operands = insn(page)
+        op2, operands2 = insn(add)
+        reg = operands.split(",")[0]
+        check(
+            op == "adrp" and op2 == "add" and operands2.split(", ")[:2] == [reg, reg],
+            label,
+        )
+        addr = const(page) + const(add)
+        check(token in blob[addr : addr + 180].split(b"\x00", 1)[0], label)
+        evidence_sites[label] = {"code": hex(add), "data": hex(addr)}
     return {
+        "direct_charge_references": evidence_sites,
         "kernel": evidence["version"],
         "switch_charging": values,
         "overlay": overlay_fields(dt),
