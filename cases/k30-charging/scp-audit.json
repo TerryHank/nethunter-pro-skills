@@ -139,5 +139,43 @@
     "pump_observed": false,
     "direct_protocol_observed": false,
     "missing": 0
-  }
+  },
+  "post_window": [
+    {
+      "s_relative_to_release": -2,
+      "cell_mv": 4319,
+      "vbus_mv": 8812,
+      "desktop_pct": 92.291,
+      "temp_c": 22.8,
+      "input_w": 4.164,
+      "pump_active": false
+    },
+    {
+      "s_relative_to_release": 3,
+      "cell_mv": 4320,
+      "vbus_mv": 5094,
+      "desktop_pct": 92.35,
+      "temp_c": 22.8,
+      "input_w": 2.089,
+      "pump_active": false
+    },
+    {
+      "s_relative_to_release": 18,
+      "cell_mv": 4178,
+      "vbus_mv": 4945,
+      "desktop_pct": 92.376,
+      "temp_c": 22.7,
+      "input_w": 4.277,
+      "pump_active": false
+    },
+    {
+      "s_relative_to_release": 33,
+      "cell_mv": 4319,
+      "vbus_mv": 4945,
+      "desktop_pct": 92.472,
+      "temp_c": 22.7,
+      "input_w": 4.277,
+      "pump_active": false
+    }
+  ]
 }
