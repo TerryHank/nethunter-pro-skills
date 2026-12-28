@@ -1,0 +1,74 @@
+{
+  "routes": [
+    "offline",
+    "other",
+    "qc2-verified"
+  ],
+  "qc2_9v_intervals": 1,
+  "longest_qc2": {
+    "samples": 506,
+    "duration_s": 505.0,
+    "desktop_pct": [
+      68.351,
+      74.861
+    ],
+    "vbatt_mv": [
+      4076.0,
+      4280.0
+    ],
+    "max_c": 22.4,
+    "vbus_v": [
+      8.725,
+      8.8825
+    ],
+    "max_adc_gap_v": 0.044,
+    "avg_cell_ma": 1096.542,
+    "avg_net_w": 4.675,
+    "counter_delta_mah": 155.37,
+    "all_good": true,
+    "screen_off_fraction": 1,
+    "avg_input_w": 5.299,
+    "peak_w": 5.889
+  },
+  "levels_s_input_ma_charge_ma_cell_mv": [
+    [
+      0.0,
+      500,
+      500,
+      4076.0
+    ],
+    [
+      3.0,
+      650,
+      900,
+      4099.0
+    ],
+    [
+      18.0,
+      750,
+      1100,
+      4189.0
+    ],
+    [
+      33.1,
+      800,
+      1200,
+      4250.0
+    ],
+    [
+      443.2,
+      800,
+      1100,
+      4280.0
+    ],
+    [
+      444.0,
+      750,
+      1100,
+      4280.0
+    ]
+  ],
+  "pump_observed": false,
+  "direct_protocol_observed": false,
+  "missing": 0
+}

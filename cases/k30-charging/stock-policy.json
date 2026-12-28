@@ -1,0 +1,44 @@
+{
+  "kernel": "4.14.186-perf-00252-g2f26b5917fd6",
+  "switch_charging": {
+    "switch_qc2_input_ua": 1500000,
+    "switch_qc2_battery_candidate_ua": 2400000,
+    "optional_cv_taper_ua": 100000,
+    "optional_cv_margin_uv": 10000,
+    "direct_charge_soc_cmp": [
+      89,
+      89
+    ],
+    "qc2_recheck_cmp": 2
+  },
+  "overlay": {
+    "step_a": 4250000,
+    "step_b": 4450000,
+    "step_hy_down_a": 150000,
+    "step_hy_down_b": 150000,
+    "current_a": 5400000,
+    "current_b": 3520000,
+    "battery_cv": 4450000,
+    "ffc_cv": 4480000,
+    "ac_charger_input_current": 1500000,
+    "enable_cv_step": false,
+    "qc2_icl": [
+      1500000,
+      1500000,
+      1500000,
+      1500000,
+      1500000,
+      1500000,
+      1400000,
+      1300000,
+      1200000,
+      1100000,
+      1000000,
+      900000,
+      800000,
+      700000,
+      600000,
+      500000
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=K30 5 V dedicated charging current policy
+After=cezanne-battery-guard.service cezanne-thermal.service systemd-udevd.service
+Wants=cezanne-battery-guard.service cezanne-thermal.service
+ConditionPathExists=/sys/class/power_supply/xmusb350
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -IB /usr/local/sbin/k30-wall-charge
+ExecStopPost=/usr/bin/python3 -IB /usr/local/sbin/k30-wall-charge --release
+TimeoutStopSec=12
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

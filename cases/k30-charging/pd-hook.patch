@@ -1,0 +1,13 @@
+--- a/cezanne-pd-input
++++ b/cezanne-pd-input
+@@ -12,6 +12,10 @@
+ [ -e "$chg/online" ] || exit 0
+ exec 8>/run/cezanne-pd.lock
+ flock 8
++# Release only the two 5 V limits we own before a disconnect or PD takeover.
++if [ -s /run/k30-wall-owned.json ]; then
++    /usr/bin/python3 -IB /usr/local/sbin/k30-wall-charge --hook "$action"
++fi
+ state=/run/cezanne-pd.previous
+ restore() {
+     if [ -s "$state" ]; then

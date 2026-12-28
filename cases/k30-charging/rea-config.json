@@ -1,0 +1,14 @@
+{
+  "operation": "inspect_kernel_build_config",
+  "provider": "REA kernel build config parser",
+  "version": "4.14.186-perf-00252-g2f26b5917fd6",
+  "image_sha256": "9e1dd27da862934cc8844a4c787568e394f624e91613171e016fbe9de837586b",
+  "config_sha256": "f0194e212bb4cdfe1f28ae18e482b5368754ad8b70be01cee819bac5b8746aa1",
+  "overlay_sha256": "9337826a167131aedce3383771a4b74fb00945a06a18dd3175bf2631460c218c",
+  "options": {
+    "CONFIG_MTK_CHARGER_CEZANNE": "y",
+    "CONFIG_XMUSB350_DET_CHG": "y",
+    "CONFIG_BQ2597X_CHARGE_PUMP": "y",
+    "CONFIG_MT6360_PMU_CHARGER": "y"
+  }
+}
