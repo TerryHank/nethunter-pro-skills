@@ -1,0 +1,143 @@
+{
+  "stock": {
+    "controller": "WT6670F",
+    "revision": "0x0a14",
+    "packed_bytes": 5381,
+    "code_bytes": 4096,
+    "packed_sha256": "f142c91a59e96f7bee3b0952ebc59b0ee858fcaf4a1922078cf22920647ccdb7",
+    "code_sha256": "b71ffbe1b4173a4df12021976e1ac25f4fe13fa02c4a6d098eaef6e545e62449",
+    "dispatch": {
+      "selectors_per_sweep": 256,
+      "write_handlers": {
+        "0x01": "0x00bf",
+        "0x02": "0x00d4",
+        "0x03": "0x00db",
+        "0x04": "0x00e7",
+        "0x05": "0x0100",
+        "0x06": "0x010d",
+        "0x07": "0x0130",
+        "0x73": "0x013f",
+        "0x83": "0x014c"
+      },
+      "mode_handlers": {
+        "0x01": "0x0b76",
+        "0x02": "0x0b7a",
+        "0x03": "0x0b81",
+        "0x04": "0x0b88"
+      },
+      "special_reads": {
+        "0x11": "0x06aa",
+        "0x12": "0x06b5",
+        "0x13": "0x06c0",
+        "0x14": "0x06cb",
+        "0x73": "0x06d6",
+        "0x83": "0x06e1"
+      },
+      "scope": "dispatch branches only; generic latch, peripherals and undocumented transports not modeled"
+    }
+  },
+  "kernel_image_sha256": "9e1dd27da862934cc8844a4c787568e394f624e91613171e016fbe9de837586b",
+  "upstream_hex_sha256": "0fa85012fdcdcd199b5f90e80b35a03bc57107c848aae793ecbb4160520494b7",
+  "same_packed_firmware": true,
+  "analysis": {
+    "controller_decoder": "ReA / Rizin 0.9.1",
+    "architecture": "8051",
+    "program_base": 0,
+    "chip_flash_readback": false,
+    "active_scp_test": false,
+    "charge_policy_changed": false
+  },
+  "observed": {
+    "driver": "xmusb350",
+    "revision": "0x0a14",
+    "installed_module_sha256": "90219f7410e80a095d818d9473c2a0de180218b7797dd8a4856e88ecd33057f5",
+    "reviewed_profile_matches": true,
+    "phone_control_files": [
+      "pulses",
+      "qc_mode",
+      "qc_type",
+      "qc_voltage",
+      "reset",
+      "version"
+    ],
+    "mtk_tinysys_bound": true,
+    "charge": {
+      "route": "QC2",
+      "pump_reported_online": false,
+      "adjustable_candidate": false,
+      "status": "no adjustable source observed",
+      "pump_model": "BQ25968",
+      "pump_health": "Good",
+      "pump_ibus_ua": 0,
+      "vbus_uv": 8791000,
+      "pump_vbat_uv": 4280000,
+      "cell_uv": 4303000,
+      "main_cv_uv": 4350000,
+      "main_icl_ua": 650000,
+      "main_fcc_ua": 900000
+    },
+    "scp_transport": "not exposed in reviewed profile",
+    "scp_negotiation": "not demonstrated",
+    "assessment": "fixed QC2 observed; do not infer adjustable output"
+  },
+  "passive_measurement": {
+    "routes": [
+      "qc2-verified"
+    ],
+    "qc2_9v_intervals": 1,
+    "longest_qc2": {
+      "samples": 360,
+      "duration_s": 359.0,
+      "desktop_pct": [
+        89.948,
+        91.892
+      ],
+      "vbatt_mv": [
+        4295.0,
+        4316.0
+      ],
+      "max_c": 23.0,
+      "vbus_v": [
+        8.7425,
+        8.8125
+      ],
+      "max_adc_gap_v": 0.018,
+      "avg_cell_ma": 849.806,
+      "avg_net_w": 3.658,
+      "counter_delta_mah": 84.779,
+      "all_good": true,
+      "screen_off_fraction": 1,
+      "avg_input_w": 4.216,
+      "peak_w": 5.639
+    },
+    "levels_s_input_ma_charge_ma_cell_mv": [
+      [
+        0.0,
+        650,
+        900,
+        4295.0
+      ],
+      [
+        260.0,
+        800,
+        900,
+        4310.0
+      ],
+      [
+        306.0,
+        700,
+        900,
+        4313.0
+      ],
+      [
+        308.0,
+        650,
+        900,
+        4313.0
+      ]
+    ],
+    "pump_observed": false,
+    "direct_protocol_observed": false,
+    "missing": 0
+  }
+}
